@@ -160,3 +160,16 @@ summary::-webkit-details-marker { display: none; }
 .bay-empty { color: var(--muted); border-style: dashed; background: transparent; }
 .bay-empty::after { opacity: .5; }
 .bay-empty:hover { border-color: var(--metal); transform: none; }
+
+/* Home de una sola página */
+.home-section { padding: 3rem 0 2rem; scroll-margin-top: 1rem; }
+.when { font-weight: 400; color: var(--muted); font-size: .92rem; }
+.entry-title { font-size: 1.1rem; font-weight: 650; color: var(--text); }
+.facts dd ul { color: var(--muted); }
+.social { display: inline-flex; padding: .55rem; border-radius: .5rem; color: var(--muted); }
+.social:hover { color: var(--text); background: var(--surface); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Cursor mientras se escribe el saludo (no parpadea: WCAG 2.2.2) */
+.lcd-title.typing::after { content: "▍"; margin-left: 1px; }

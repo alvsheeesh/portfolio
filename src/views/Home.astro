@@ -1,22 +1,20 @@
 ---
-// Concepto C: el frontal del NAS es la navegación; debajo, la home normal (que es lo que lee un reclutador sin JS).
+// Concepto C, una sola página como rython.dev: Inicio (frontal del NAS) → Experiencia → Proyectos → Habilidades → Contacto.
+// La lista completa de proyectos sigue en /projects/ y cada proyecto en su página.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Txt from "../components/Txt.astro";
 import NasPanel from "../components/NasPanel.astro";
 import ProjectRow from "../components/ProjectRow.astro";
+import Icon from "../components/Icon.astro";
 import { localize, pick, useT } from "../i18n/ui.js";
 import { range } from "../i18n/dates.js";
-import { person, education, experience } from "../data/profile.js";
+import { person, education, experience, certifications, skills } from "../data/profile.js";
 import { projectById } from "../data/projects.js";
 import { bays } from "../data/bays.js";
 
 const { lang } = Astro.props;
 const t = useT(lang);
 const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
-const path = [
-  ...experience.map((e) => ({ start: e.start, end: e.end, title: `${pick(e.role, lang)} — ${e.org}` })),
-  ...education.map((e) => ({ start: e.start, end: e.end, title: `${pick(e.title, lang)}, ${e.place}` })),
-];
 ---
 
 <BaseLayout lang={lang} path="/" title={t("home.title")} description={t("home.lead")}>
@@ -25,35 +23,107 @@ const path = [
       <img src={person.photo} alt={t("home.photoAlt")} width="80" height="80" class="size-20 rounded-full object-cover" loading="eager" decoding="async" />
       <h1 class="mt-6 text-[clamp(2.4rem,6vw,4.1rem)] font-bold">{person.fullName}</h1>
       <p class="mt-3 text-xl text-[color:var(--muted)]">{t("home.role")}</p>
+      <p class="mt-1 text-[color:var(--muted)]">{pick(person.location, lang)}</p>
       <p class="mt-6 text-lg"><Txt lang={lang} text={t("home.lead")} /></p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={localize("/projects/", lang)} class="btn btn-primary">{t("home.cta.projects")}</a>
-        <a href={localize("/about/", lang)} class="btn">{t("home.cta.about")}</a>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="btn btn-primary">{t("home.cta.projects")}</a>
+        <a href={person.cv} class="btn" download>{t("home.cv")}</a>
+        <ul class="socials flex items-center gap-1 ml-1" aria-label={t("home.socials")}>
+          <li><a class="social" href={person.github} rel="noreferrer" aria-label="GitHub" title="GitHub"><Icon name="github" /></a></li>
+          <li><a class="social" href={person.linkedin} rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a></li>
+          <li><a class="social" href={`mailto:${person.email}`} aria-label={t("contact.email")} title={t("contact.email")}><Icon name="mail" /></a></li>
+        </ul>
       </div>
     </div>
     <NasPanel lang={lang} />
   </section>
 
-  <section class="pb-16" aria-labelledby="bays-title">
-    <h2 id="bays-title" class="section-title mb-4">{t("home.bays")}</h2>
-    <ul class="rows">
-      {inBays.map((p) => <ProjectRow project={p} lang={lang} vt={false} />)}
-    </ul>
-    <p class="mt-6"><a class="link" href={localize("/projects/", lang)}>{t("home.allProjects")}</a></p>
-  </section>
-
-  <section class="pb-20" aria-labelledby="path-title">
-    <h2 id="path-title" class="section-title mb-4">{t("home.path")}</h2>
+  <section id="experience" class="home-section" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="section-title mb-4">{t("home.experience")}</h2>
     <dl class="facts">
-      {path.map((p) => {
-        const r = range(p.start, p.end, lang);
+      {experience.map((e) => {
+        const r = range(e.start, e.end, lang);
         return (
           <div>
-            <dt class="font-normal text-[color:var(--muted)] text-sm"><Txt lang={lang} text={r.from} /> – <Txt lang={lang} text={r.to} /></dt>
-            <dd class="text-[color:var(--text)] font-semibold">{p.title}</dd>
+            <dt class="when"><Txt lang={lang} text={r.from} /> – <Txt lang={lang} text={r.to} /></dt>
+            <dd>
+              <h3 class="entry-title">{pick(e.role, lang)} · {e.org}</h3>
+              <ul class="mt-2 space-y-1.5 list-disc pl-5">
+                {e.items.map((it, i) => <li><Txt lang={lang} text={pick(it, lang, `${e.org} ${i}`)} /></li>)}
+              </ul>
+            </dd>
+          </div>
+        );
+      })}
+      {education.map((e) => {
+        const r = range(e.start, e.end, lang);
+        return (
+          <div>
+            <dt class="when"><Txt lang={lang} text={r.from} /> – <Txt lang={lang} text={r.to} /></dt>
+            <dd>
+              <h3 class="entry-title">{pick(e.title, lang)}</h3>
+              <p class="mt-1">{e.place}. <Txt lang={lang} text={pick(e.note, lang)} /></p>
+              <ul class="mt-2 space-y-1 list-disc pl-5">{certifications.map((c) => <li>{pick(c, lang)}</li>)}</ul>
+            </dd>
           </div>
         );
       })}
     </dl>
   </section>
+
+  <section id="projects" class="home-section" aria-labelledby="bays-title">
+    <h2 id="bays-title" class="section-title mb-4">{t("home.bays")}</h2>
+    <ul class="rows">
+      {inBays.map((p) => <ProjectRow project={p} lang={lang} vt={false} tags />)}
+    </ul>
+    <p class="mt-6"><a class="link" href={localize("/projects/", lang)}>{t("home.allProjects")}</a></p>
+  </section>
+
+  <section id="skills" class="home-section" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">{t("home.skills")}</h2>
+    <p class="mt-2 mb-4 text-[color:var(--muted)]">{t("about.skills.intro")}</p>
+    <dl class="facts">
+      {skills.map((s) => (
+        <div>
+          <dt>{s.name}</dt>
+          <dd>
+            {s.where.map((id, i) => {
+              const sep = i > 0 ? ", " : "";
+              if (id === "coursework") return <span>{sep}{t("about.skills.coursework")}</span>;
+              const p = projectById(id);
+              if (!p) throw new Error(`skills: proyecto desconocido "${id}"`);
+              return <span>{sep}<a class="link" href={localize(`/projects/${p.id}/`, lang)}><Txt lang={lang} text={pick(p.title, lang)} /></a></span>;
+            })}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="contact" class="home-section pb-20" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title">{t("home.contact")}</h2>
+    <p class="mt-3 text-lg">{t("contact.intro")}</p>
+    <p class="mt-5 text-xl font-semibold break-all"><a class="link" href={`mailto:${person.email}`}>{person.email}</a></p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <a class="btn btn-primary" href={`mailto:${person.email}`}>{t("contact.emailMe")}</a>
+      <button type="button" class="btn js-only" data-copy={person.email} data-copied={t("contact.copied")} data-failed={t("contact.copyFailed")}>{t("contact.copy")}</button>
+      <a class="btn" href={person.github} rel="noreferrer">GitHub</a>
+      <a class="btn" href={person.linkedin} rel="noreferrer">LinkedIn</a>
+    </div>
+    <p class="mt-2 text-sm text-[color:var(--muted)]" role="status" aria-live="polite" data-copy-status></p>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+      const status = document.querySelector("[data-copy-status]");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+          if (status) status.textContent = btn.dataset.copied ?? "";
+        } catch {
+          if (status) status.textContent = btn.dataset.failed ?? "";
+        }
+      });
+    });
+  </script>
 </BaseLayout>

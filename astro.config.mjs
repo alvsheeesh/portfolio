@@ -6,6 +6,13 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
     site: 'https://alvss.dev',
     trailingSlash: 'ignore',
+    // «Sobre mí» y «Contacto» son ahora secciones de la home: los enlaces viejos siguen funcionando.
+    redirects: {
+        '/about': '/#experience',
+        '/contact': '/#contact',
+        '/en/about': '/en/#experience',
+        '/en/contact': '/en/#contact',
+    },
     integrations: [
         tailwind(),
         sitemap({

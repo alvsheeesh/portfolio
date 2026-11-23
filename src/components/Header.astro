@@ -1,4 +1,5 @@
 ﻿---
+// Cabecera: el nombre lleva al inicio; el menú son las secciones de la home (una sola página, como rython.dev).
 import ThemeToggle from "./ThemeToggle.astro";
 import { LANGS, localize, useT } from "../i18n/ui.js";
 import { person } from "../data/profile.js";
@@ -6,28 +7,25 @@ import { person } from "../data/profile.js";
 const { lang, path } = Astro.props;
 const t = useT(lang);
 const other = LANGS.find((l) => l !== lang);
+const home = localize("/", lang);
+const onHome = path === "/";
 
 const links = [
-  { path: "/projects/", key: "nav.projects" },
-  { path: "/about/", key: "nav.about" },
-  { path: "/contact/", key: "nav.contact" },
+  { hash: "experience", key: "nav.experience" },
+  { hash: "projects", key: "nav.projects" },
+  { hash: "skills", key: "nav.skills" },
+  { hash: "contact", key: "nav.contact" },
 ];
-const isActive = (p) => path.startsWith(p);
+const href = (hash) => (onHome ? `#${hash}` : `${home}#${hash}`);
 ---
 
 <header class="site-header border-b border-[color:var(--line)]">
   <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4">
-    <a href={localize("/", lang)} class="font-semibold text-lg" aria-label={`${person.name} — ${t("nav.home")}`}>{person.name}</a>
+    <a href={home} class="font-semibold text-lg" aria-current={onHome ? "page" : undefined}>{person.name}</a>
 
     <nav class="hidden md:block" aria-label={t("nav.primary")}>
       <ul class="flex items-center gap-6">
-        {links.map((l) => (
-          <li>
-            <a href={localize(l.path, lang)} class={`nav-link ${isActive(l.path) ? "is-active" : ""}`} aria-current={isActive(l.path) ? "page" : undefined}>
-              {t(l.key)}
-            </a>
-          </li>
-        ))}
+        {links.map((l) => <li><a href={href(l.hash)} class="nav-link">{t(l.key)}</a></li>)}
       </ul>
     </nav>
 
@@ -40,13 +38,7 @@ const isActive = (p) => path.startsWith(p);
         <summary class="btn select-none list-none cursor-pointer px-3 py-2">{t("nav.menu")}</summary>
         <nav class="absolute right-0 mt-2 w-48 rounded-lg border border-[color:var(--line)] bg-[color:var(--surface)] p-2 shadow-lg z-50" aria-label={t("nav.primary")}>
           <ul>
-            {links.map((l) => (
-              <li>
-                <a href={localize(l.path, lang)} class={`block rounded-md px-3 py-2 ${isActive(l.path) ? "text-[color:var(--accent)]" : ""}`} aria-current={isActive(l.path) ? "page" : undefined}>
-                  {t(l.key)}
-                </a>
-              </li>
-            ))}
+            {links.map((l) => <li><a href={href(l.hash)} class="block rounded-md px-3 py-2">{t(l.key)}</a></li>)}
           </ul>
         </nav>
       </details>
@@ -54,13 +46,7 @@ const isActive = (p) => path.startsWith(p);
   </div>
 
   <style>
-    .nav-link {
-      color: var(--muted);
-      text-decoration: none;
-      padding: .25rem 0;
-      border-bottom: 2px solid transparent;
-    }
-    .nav-link:hover { color: var(--text); }
-    .nav-link.is-active { color: var(--text); border-bottom-color: var(--accent); }
+    .nav-link { color: var(--muted); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { color: var(--text); border-bottom-color: var(--metal); }
   </style>
 </header>

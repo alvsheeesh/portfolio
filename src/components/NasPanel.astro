@@ -1,10 +1,14 @@
 ---
 // El frontal del NAS: cada bahía es un enlace a un proyecto, con su LED de estado. Una bahía puede estar libre.
-// Sin JS: bahías con su nombre, LED y estado legibles; la pantalla enseña el texto por defecto.
-// Con JS: al pasar o enfocar una bahía, la pantalla dice qué proyecto es (aria-hidden: el enlace ya lo dice).
+// Pantalla:
+//   sin JS → «¡Hola!» y cuántos proyectos hay;
+//   con JS → saludo según la hora del visitante (se escribe solo, salvo con movimiento reducido)
+//            y la última tarea real del NAS según la hora de Madrid. No cambia sola mientras se mira (WCAG 2.2.2);
+//   al pasar o enfocar una bahía → qué proyecto es (la pantalla es aria-hidden: el enlace ya lo dice).
 import { localize, pick, plain, useT } from "../i18n/ui.js";
 import { projectById } from "../data/projects.js";
 import { bays } from "../data/bays.js";
+import { events } from "../data/naslog.js";
 
 const { lang } = Astro.props;
 const t = useT(lang);
@@ -25,7 +29,14 @@ const items = bays.map((b, i) => {
   };
 });
 const used = items.filter((b) => !b.empty).length;
-const idleTitle = t("nas.idleTitle").replace("{n}", String(used)).replace("{total}", String(items.length));
+const idleLine = t("nas.idleLine").replace("{n}", String(used)).replace("{total}", String(items.length));
+const config = {
+  lang,
+  greet: { morning: t("nas.morning"), afternoon: t("nas.afternoon"), night: t("nas.night") },
+  today: t("nas.today"),
+  yesterday: t("nas.yesterday"),
+  events: events.map((e) => ({ at: e.at, every: e.every, text: pick(e.text, lang) })),
+};
 ---
 <figure class="nas" aria-labelledby="nas-cap" data-nas>
   <div class="nas-top">
@@ -33,8 +44,8 @@ const idleTitle = t("nas.idleTitle").replace("{n}", String(used)).replace("{tota
     <span class="nas-sys" aria-hidden="true"><i class="led led-power"></i><i class="led led-ok"></i></span>
   </div>
   <div class="nas-lcd" aria-hidden="true">
-    <p class="lcd-title" data-lcd-title data-idle={idleTitle}>{idleTitle}</p>
-    <p class="lcd-line" data-lcd-line data-idle={t("nas.idleLine")}>{t("nas.idleLine")}</p>
+    <p class="lcd-title" data-lcd-title>{t("nas.hello")}</p>
+    <p class="lcd-line" data-lcd-line>{idleLine}</p>
   </div>
   <ol class="nas-bays">
     {items.map((b) =>
@@ -64,22 +75,79 @@ const idleTitle = t("nas.idleTitle").replace("{n}", String(used)).replace("{tota
     <span><i class="led led-ok" aria-hidden="true"></i> {t("nas.done")}</span>
     <span><i class="led led-busy" aria-hidden="true"></i> {t("nas.progress")}</span>
   </figcaption>
+  <script type="application/json" data-nas-config set:html={JSON.stringify(config)} />
 </figure>
 
 <script>
+  type Ev = { at: string; every: "day" | "sunday" | "month"; text: string };
+  type Config = { lang: string; greet: Record<"morning" | "afternoon" | "night", string>; today: string; yesterday: string; events: Ev[] };
+
+  // Hora de Madrid (la del NAS), sin depender de la zona del visitante
+  function madrid(d: Date) {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", day: "numeric", weekday: "short", hourCycle: "h23" })
+        .formatToParts(d)
+        .map((p) => [p.type, p.value]),
+    );
+    return { min: Number(parts.hour) * 60 + Number(parts.minute), day: Number(parts.day), sunday: parts.weekday === "Sun" };
+  }
+  const toMin = (at: string) => Number(at.slice(0, 2)) * 60 + Number(at.slice(3));
+  const applies = (e: Ev, m: { day: number; sunday: boolean }) => e.every === "day" || (e.every === "sunday" && m.sunday) || (e.every === "month" && m.day === 1);
+
+  function lastEvent(c: Config) {
+    const now = new Date();
+    const hoy = madrid(now);
+    const deHoy = c.events.filter((e) => applies(e, hoy) && toMin(e.at) <= hoy.min).sort((a, b) => toMin(b.at) - toMin(a.at));
+    if (deHoy.length) return c.today.replace("{at}", deHoy[0].at).replace("{text}", deHoy[0].text);
+    const ayer = madrid(new Date(now.getTime() - 864e5));
+    const deAyer = c.events.filter((e) => applies(e, ayer)).sort((a, b) => toMin(b.at) - toMin(a.at));
+    return deAyer.length ? c.yesterday.replace("{at}", deAyer[0].at).replace("{text}", deAyer[0].text) : "";
+  }
+
+  function greeting(c: Config) {
+    const h = new Date().getHours(); // hora del visitante, como rython.dev
+    const tarde = c.lang === "es" ? 20 : 18;
+    return h >= 6 && h < 12 ? c.greet.morning : h >= 12 && h < tarde ? c.greet.afternoon : c.greet.night;
+  }
+
   document.querySelectorAll<HTMLElement>("[data-nas]").forEach((nas) => {
     const title = nas.querySelector<HTMLElement>("[data-lcd-title]");
     const line = nas.querySelector<HTMLElement>("[data-lcd-line]");
-    if (!title || !line) return;
-    const show = (b?: HTMLElement) => {
-      title.textContent = b ? (b.dataset.title ?? "") : (title.dataset.idle ?? "");
-      line.textContent = b ? (b.dataset.line ?? "") : (line.dataset.idle ?? "");
+    const raw = nas.querySelector("[data-nas-config]")?.textContent;
+    if (!title || !line || !raw) return;
+    const c: Config = JSON.parse(raw);
+    const idleTitle = greeting(c);
+    const idleLine = lastEvent(c) || line.textContent || "";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let typing = 0;
+
+    const stopTyping = () => { clearTimeout(typing); typing = 0; title.classList.remove("typing"); };
+    const showIdle = (animate = false) => {
+      stopTyping();
+      line.textContent = idleLine;
+      if (!animate || reduce) { title.textContent = idleTitle; return; }
+      let i = 0;
+      title.textContent = "";
+      title.classList.add("typing");
+      const tick = () => {
+        title.textContent = idleTitle.slice(0, ++i);
+        if (i < idleTitle.length) typing = window.setTimeout(tick, 70);
+        else stopTyping();
+      };
+      typing = window.setTimeout(tick, 500);
     };
+    const show = (b: HTMLElement) => {
+      stopTyping();
+      title.textContent = b.dataset.title ?? "";
+      line.textContent = b.dataset.line ?? "";
+    };
+
+    showIdle(true);
     nas.querySelectorAll<HTMLElement>("a.bay").forEach((b) => {
       b.addEventListener("pointerenter", () => show(b));
       b.addEventListener("focus", () => show(b));
     });
-    nas.addEventListener("pointerleave", () => { if (!nas.contains(document.activeElement)) show(); });
-    nas.addEventListener("focusout", (e) => { if (!nas.contains(e.relatedTarget as Node)) show(); });
+    nas.addEventListener("pointerleave", () => { if (!nas.contains(document.activeElement)) showIdle(); });
+    nas.addEventListener("focusout", (e) => { if (!nas.contains(e.relatedTarget as Node)) showIdle(); });
   });
 </script>

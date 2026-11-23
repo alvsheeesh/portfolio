@@ -11,7 +11,7 @@ const t = useT(lang);
     <div class="flex items-center gap-2">
       <a class="btn px-3 py-1.5 text-sm" href={person.github} rel="noreferrer">GitHub</a>
       <a class="btn px-3 py-1.5 text-sm" href={person.linkedin} rel="noreferrer">LinkedIn</a>
-      <a class="btn px-3 py-1.5 text-sm" href={localize("/contact/", lang)}>{t("footer.contact")}</a>
+      <a class="btn px-3 py-1.5 text-sm" href={`${localize("/", lang)}#contact`}>{t("footer.contact")}</a>
     </div>
   </div>
 </footer>
