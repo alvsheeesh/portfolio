@@ -64,7 +64,7 @@ export const dict = {
     "home.title": "Álvaro Silva · Portfolio",
     "home.role": "Estudiante DAM · Futuro especialista en Ciberseguridad",
     "home.lead":
-      "[PROVISIONAL] Estudio DAM en Vedruna Vall Terrassa y acabo de terminar mis prácticas en AmplifySoft. Construyo cosas, las rompo a propósito y lo documento todo.",
+      "Estudio DAM en Vedruna Vall Terrassa y acabo de terminar mis prácticas en AmplifySoft. Construyo cosas, las rompo a propósito y lo documento todo.",
     "home.cta.projects": "Ver proyectos",
     "home.cta.about": "Sobre mí",
     "home.photoAlt": "Foto de Álvaro Silva",
@@ -82,7 +82,9 @@ export const dict = {
     "nas.done": "En servicio",
     "nas.progress": "En desarrollo",
     "nas.bay": "Bahía",
-    "nas.idleTitle": "8 bahías, un proyecto en cada una",
+    "nas.idleTitle": "{n} proyectos en {total} bahías",
+    "nas.empty": "LIBRE",
+    "nas.emptySr": "libre, para el próximo proyecto",
     "nas.idleLine": "Pasa por una bahía o recórrelas con el teclado.",
 
     "about.title": "Sobre mí",
@@ -205,7 +207,7 @@ export const dict = {
     "home.title": "Álvaro Silva · Portfolio",
     "home.role": "DAM Student · Future Cybersecurity Specialist",
     "home.lead":
-      "[PROVISIONAL] I study software development (DAM) at Vedruna Vall Terrassa and just finished my internship at AmplifySoft. I build things, break them on purpose, and document everything along the way.",
+      "I study software development (DAM) at Vedruna Vall Terrassa and just finished my internship at AmplifySoft. I build things, break them on purpose, and document everything along the way.",
     "home.cta.projects": "View projects",
     "home.cta.about": "About me",
     "home.photoAlt": "Photo of Álvaro Silva",
@@ -223,7 +225,9 @@ export const dict = {
     "nas.done": "In service",
     "nas.progress": "In development",
     "nas.bay": "Bay",
-    "nas.idleTitle": "8 bays, one project in each",
+    "nas.idleTitle": "{n} projects in {total} bays",
+    "nas.empty": "EMPTY",
+    "nas.emptySr": "empty, saving room for the next project",
     "nas.idleLine": "Hover over a bay or tab through them.",
 
     "about.title": "About",

@@ -1,5 +1,5 @@
 ---
-// El frontal del NAS: cada bahía es un enlace a un proyecto, con su LED de estado.
+// El frontal del NAS: cada bahía es un enlace a un proyecto, con su LED de estado. Una bahía puede estar libre.
 // Sin JS: bahías con su nombre, LED y estado legibles; la pantalla enseña el texto por defecto.
 // Con JS: al pasar o enfocar una bahía, la pantalla dice qué proyecto es (aria-hidden: el enlace ya lo dice).
 import { localize, pick, plain, useT } from "../i18n/ui.js";
@@ -9,6 +9,7 @@ import { bays } from "../data/bays.js";
 const { lang } = Astro.props;
 const t = useT(lang);
 const items = bays.map((b, i) => {
+  if (b.empty) return { n: i + 1, empty: true };
   const p = projectById(b.project);
   if (!p) throw new Error(`bays: proyecto desconocido "${b.project}"`);
   const done = p.status === "done";
@@ -23,6 +24,8 @@ const items = bays.map((b, i) => {
     href: localize(`/projects/${p.id}/`, lang),
   };
 });
+const used = items.filter((b) => !b.empty).length;
+const idleTitle = t("nas.idleTitle").replace("{n}", String(used)).replace("{total}", String(items.length));
 ---
 <figure class="nas" aria-labelledby="nas-cap" data-nas>
   <div class="nas-top">
@@ -30,20 +33,31 @@ const items = bays.map((b, i) => {
     <span class="nas-sys" aria-hidden="true"><i class="led led-power"></i><i class="led led-ok"></i></span>
   </div>
   <div class="nas-lcd" aria-hidden="true">
-    <p class="lcd-title" data-lcd-title data-idle={t("nas.idleTitle")}>{t("nas.idleTitle")}</p>
+    <p class="lcd-title" data-lcd-title data-idle={idleTitle}>{idleTitle}</p>
     <p class="lcd-line" data-lcd-line data-idle={t("nas.idleLine")}>{t("nas.idleLine")}</p>
   </div>
   <ol class="nas-bays">
-    {items.map((b) => (
-      <li>
-        <a class="bay" href={b.href} style={`--i:${b.n}; view-transition-name: p-${b.id}`} data-title={b.title} data-line={b.line}>
-          <span class="bay-n" aria-hidden="true">{b.n}</span>
-          <span class="bay-label">{b.label}</span>
-          <span class="sr-only">: {b.title}. {b.stateText}.</span>
-          <i class={`led led-${b.state}`} aria-hidden="true"></i>
-        </a>
-      </li>
-    ))}
+    {items.map((b) =>
+      b.empty ? (
+        <li>
+          <span class="bay bay-empty">
+            <span class="bay-n" aria-hidden="true">{b.n}</span>
+            <span class="bay-label" aria-hidden="true">{t("nas.empty")}</span>
+            <span class="sr-only">{t("nas.bay")} {b.n}: {t("nas.emptySr")}</span>
+            <i class="led" aria-hidden="true"></i>
+          </span>
+        </li>
+      ) : (
+        <li>
+          <a class="bay" href={b.href} style={`--i:${b.n}; view-transition-name: p-${b.id}`} data-title={b.title} data-line={b.line}>
+            <span class="bay-n" aria-hidden="true">{b.n}</span>
+            <span class="bay-label">{b.label}</span>
+            <span class="sr-only">: {b.title}. {b.stateText}.</span>
+            <i class={`led led-${b.state}`} aria-hidden="true"></i>
+          </a>
+        </li>
+      ),
+    )}
   </ol>
   <figcaption class="nas-legend">
     <span id="nas-cap" class="sr-only">{t("nas.caption")}</span>
@@ -61,7 +75,7 @@ const items = bays.map((b, i) => {
       title.textContent = b ? (b.dataset.title ?? "") : (title.dataset.idle ?? "");
       line.textContent = b ? (b.dataset.line ?? "") : (line.dataset.idle ?? "");
     };
-    nas.querySelectorAll<HTMLElement>(".bay").forEach((b) => {
+    nas.querySelectorAll<HTMLElement>("a.bay").forEach((b) => {
       b.addEventListener("pointerenter", () => show(b));
       b.addEventListener("focus", () => show(b));
     });

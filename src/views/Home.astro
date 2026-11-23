@@ -12,7 +12,7 @@ import { bays } from "../data/bays.js";
 
 const { lang } = Astro.props;
 const t = useT(lang);
-const inBays = bays.map((b) => projectById(b.project));
+const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
 const path = [
   ...experience.map((e) => ({ start: e.start, end: e.end, title: `${pick(e.role, lang)} — ${e.org}` })),
   ...education.map((e) => ({ start: e.start, end: e.end, title: `${pick(e.title, lang)}, ${e.place}` })),

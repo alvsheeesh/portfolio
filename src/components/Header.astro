@@ -1,6 +1,7 @@
 ﻿---
 import ThemeToggle from "./ThemeToggle.astro";
 import { LANGS, localize, useT } from "../i18n/ui.js";
+import { person } from "../data/profile.js";
 
 const { lang, path } = Astro.props;
 const t = useT(lang);
@@ -16,10 +17,7 @@ const isActive = (p) => path.startsWith(p);
 
 <header class="site-header border-b border-[color:var(--line)]">
   <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4">
-    <a href={localize("/", lang)} class="flex items-center gap-2 font-semibold" aria-label={`ASCH — ${t("nav.home")}`}>
-      <img src="/logo-dark.svg" width="28" height="28" alt="" data-theme-logo />
-      <span>ASCH</span>
-    </a>
+    <a href={localize("/", lang)} class="font-semibold text-lg" aria-label={`${person.name} — ${t("nav.home")}`}>{person.name}</a>
 
     <nav class="hidden md:block" aria-label={t("nav.primary")}>
       <ul class="flex items-center gap-6">

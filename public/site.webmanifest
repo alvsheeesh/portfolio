@@ -1,6 +1,6 @@
 {
-  "name": "Álvaro Silva Chávez · Portfolio",
-  "short_name": "ASCH",
+  "name": "Álvaro Silva · Portfolio",
+  "short_name": "Álvaro Silva",
   "icons": [
     {
       "src": "/apple-touch-icon.png",
@@ -8,7 +8,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#0b1220",
-  "background_color": "#0b1220",
+  "theme_color": "#0e1116",
+  "background_color": "#0e1116",
   "display": "browser"
 }
