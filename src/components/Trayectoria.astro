@@ -1,0 +1,82 @@
+---
+// Pestañas «Experiencia / Formación / Extraescolar» con línea de tiempo (como rython.dev).
+// Sin JS: las tres listas seguidas, cada una con su título. Con JS: pestañas accesibles
+// (patrón ARIA tablist: flechas, Inicio y Fin; activación automática).
+import Txt from "./Txt.astro";
+import Icon from "./Icon.astro";
+import { pick, useT } from "../i18n/ui.js";
+import { monthShort } from "../i18n/dates.js";
+import { tabs } from "../data/trayectoria.js";
+
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<div class="tabs" data-tabs>
+  <div class="tablist js-only" data-tablist aria-label={t("home.experience")}>
+    {tabs.map((tab, i) => (
+      <button type="button" class="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} data-tab={tab.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+        {pick(tab.label, lang)}
+      </button>
+    ))}
+  </div>
+  {tabs.map((tab) => (
+    <section class="tabpanel" id={`panel-${tab.id}`} data-panel={tab.id} aria-labelledby={`h-${tab.id}`}>
+      <h3 class="tab-heading" id={`h-${tab.id}`}>{pick(tab.label, lang)}</h3>
+      <ol class="timeline">
+        {tab.entries.map((e) => (
+          <li class="tl-entry">
+            <h4 class="tl-title"><Txt lang={lang} text={pick(e.title, lang)} />{e.org && <span class="tl-org"> · {e.org}</span>}</h4>
+            {(e.start || e.place) && (
+              <p class="tl-meta">
+                {e.start && (
+                  <span><Icon name="calendar" size={15} /> {monthShort(e.start, lang)} – {e.end ? monthShort(e.end, lang) : t("path.present")}</span>
+                )}
+                {e.place && <span><Icon name="pin" size={15} /> {pick(e.place, lang)}</span>}
+              </p>
+            )}
+            <ul class="tl-items">
+              {e.items.map((it, i) => <li><Txt lang={lang} text={pick(it, lang, `${tab.id} ${i}`)} /></li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
+    const list = root.querySelector<HTMLElement>("[data-tablist]");
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    if (!list || !tabs.length) return;
+    list.setAttribute("role", "tablist");
+    tabs.forEach((t) => t.setAttribute("role", "tab"));
+    panels.forEach((p) => {
+      p.setAttribute("role", "tabpanel");
+      p.setAttribute("tabindex", "0");
+      p.setAttribute("aria-labelledby", `tab-${p.dataset.panel}`);
+    });
+    root.classList.add("tabs-ready");
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+      if (focus) tab.focus();
+    };
+    select(tabs[0]);
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(tabs[to], true);
+      });
+    });
+  });
+</script>

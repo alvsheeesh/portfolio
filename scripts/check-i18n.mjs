@@ -6,6 +6,7 @@
 import { dict, LANGS, isProvisional } from "../src/i18n/ui.js";
 import { projects } from "../src/data/projects.js";
 import * as profile from "../src/data/profile.js";
+import * as trayectoria from "../src/data/trayectoria.js";
 
 const errores = [];
 const provisionales = new Set();
@@ -43,6 +44,7 @@ function recorrer(valor, ruta) {
 }
 projects.forEach((p) => recorrer(p, `projects.${p.id}`));
 for (const [k, v] of Object.entries(profile)) recorrer(v, `profile.${k}`);
+for (const [k, v] of Object.entries(trayectoria)) recorrer(v, `trayectoria.${k}`);
 
 // 3) Etiquetas usadas que no existen en el diccionario
 for (const p of projects) for (const tag of p.tags) for (const l of LANGS) if (!(tag in dict[l])) errores.push(`projects.${p.id}: etiqueta "${tag}" sin texto en ${l}`);

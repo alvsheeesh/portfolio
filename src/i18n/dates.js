@@ -18,3 +18,11 @@ export function range(start, end, lang) {
   const now = lang === "es" ? "actualidad" : "present";
   return { from: monthYear(start, lang), to: end ? monthYear(end, lang) : now };
 }
+
+// Mes corto, como en rython.dev: "may 2026" / "May 2026"
+export function monthShort(iso, lang) {
+  const [y, m] = plain(iso).split("-").map(Number);
+  const d = new Date(Date.UTC(y, (m || 1) - 1, 1));
+  const s = new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+  return s.replace(".", "");
+}

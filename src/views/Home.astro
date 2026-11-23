@@ -6,9 +6,9 @@ import Txt from "../components/Txt.astro";
 import NasPanel from "../components/NasPanel.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import Icon from "../components/Icon.astro";
+import Trayectoria from "../components/Trayectoria.astro";
 import { localize, pick, useT } from "../i18n/ui.js";
-import { range } from "../i18n/dates.js";
-import { person, education, experience, certifications, skills } from "../data/profile.js";
+import { person, skills } from "../data/profile.js";
 import { projectById } from "../data/projects.js";
 import { bays } from "../data/bays.js";
 
@@ -39,36 +39,8 @@ const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
   </section>
 
   <section id="experience" class="home-section" aria-labelledby="exp-title">
-    <h2 id="exp-title" class="section-title mb-4">{t("home.experience")}</h2>
-    <dl class="facts">
-      {experience.map((e) => {
-        const r = range(e.start, e.end, lang);
-        return (
-          <div>
-            <dt class="when"><Txt lang={lang} text={r.from} /> – <Txt lang={lang} text={r.to} /></dt>
-            <dd>
-              <h3 class="entry-title">{pick(e.role, lang)} · {e.org}</h3>
-              <ul class="mt-2 space-y-1.5 list-disc pl-5">
-                {e.items.map((it, i) => <li><Txt lang={lang} text={pick(it, lang, `${e.org} ${i}`)} /></li>)}
-              </ul>
-            </dd>
-          </div>
-        );
-      })}
-      {education.map((e) => {
-        const r = range(e.start, e.end, lang);
-        return (
-          <div>
-            <dt class="when"><Txt lang={lang} text={r.from} /> – <Txt lang={lang} text={r.to} /></dt>
-            <dd>
-              <h3 class="entry-title">{pick(e.title, lang)}</h3>
-              <p class="mt-1">{e.place}. <Txt lang={lang} text={pick(e.note, lang)} /></p>
-              <ul class="mt-2 space-y-1 list-disc pl-5">{certifications.map((c) => <li>{pick(c, lang)}</li>)}</ul>
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
+    <h2 id="exp-title" class="sr-only">{t("home.experience")}</h2>
+    <Trayectoria lang={lang} />
   </section>
 
   <section id="projects" class="home-section" aria-labelledby="bays-title">

@@ -173,3 +173,27 @@ html { scroll-behavior: smooth; }
 
 /* Cursor mientras se escribe el saludo (no parpadea: WCAG 2.2.2) */
 .lcd-title.typing::after { content: "▍"; margin-left: 1px; }
+
+/* Pestañas de trayectoria (como rython.dev). Sin JS no hay pestañas: las tres listas con su título. */
+.tablist { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; padding: .25rem; border-radius: .6rem; background: var(--surface); border: 1px solid var(--line); }
+.tab { padding: .6rem .5rem; border-radius: .45rem; color: var(--muted); font-weight: 600; font-size: .95rem; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--metal); }
+.tab-heading { font-size: 1.15rem; font-weight: 650; margin: 1.5rem 0 .75rem; }
+.tabs-ready .tab-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tabpanel { padding-top: 1.25rem; }
+.tabpanel:focus-visible { outline-offset: 6px; }
+
+.timeline { list-style: none; margin-left: .3rem; border-left: 2px solid var(--line); padding-left: 1.4rem; display: grid; gap: 1.6rem; }
+.tl-entry { position: relative; }
+.tl-entry::before {
+    content: ""; position: absolute; left: calc(-1.4rem - 6px); top: .45rem; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--led-ok); box-shadow: 0 0 0 3px var(--bg), 0 0 8px var(--led-ok);
+}
+.tl-title { font-size: 1.12rem; font-weight: 700; }
+.tl-org { font-weight: 500; color: var(--muted); }
+.tl-meta { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: .25rem; font-size: .88rem; color: var(--muted); }
+.tl-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+.tl-items { margin-top: .6rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: .3rem; }
+.tl-items li::marker { color: var(--metal); }
+.icon { flex: none; }
