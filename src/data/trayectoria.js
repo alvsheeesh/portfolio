@@ -41,11 +41,10 @@ export const tabs = [
       },
       {
         title: { es: "Ayudante de instalación de calderas", en: "Boiler installation assistant" },
-        org: { es: "Negocio familiar", en: "Family business" },
         when: { es: "Cuando hace falta, desde hace años", en: "Whenever needed, for years" },
         items: [
-          { es: "[PROVISIONAL] Más de 400 calderas instaladas en casa de los clientes.", en: "[PROVISIONAL] Over 400 boilers installed in customers' homes." },
-          { es: "[PROVISIONAL] Revisar cada instalación antes de darla por buena: en una caldera no existe el «ya lo arreglo luego».", en: "[PROVISIONAL] Checking every installation before signing it off: with a boiler there's no \"I'll fix it later\"." },
+          { es: "Más de 400 calderas instaladas en casa de los clientes.", en: "Over 400 boilers installed in customers' homes." },
+          { es: "Revisar cada instalación antes de darla por buena.", en: "Checking every installation before signing it off." },
         ],
       },
     ],
@@ -61,7 +60,7 @@ export const tabs = [
         end: null,
         place: { es: "Terrassa", en: "Terrassa" },
         items: [
-          { es: "[PROVISIONAL] Desarrollo de aplicaciones (DAM) este curso y administración de sistemas y redes (ASIX) el que viene: dos títulos superiores en tres años.", en: "[PROVISIONAL] Software development (DAM) this year and systems & network administration (ASIX) next year: two higher VET degrees in three years." },
+          { es: "Desarrollo de aplicaciones (DAM) este curso y administración de sistemas y redes (ASIX) el que viene: dos títulos superiores en tres años.", en: "Software development (DAM) this year and systems & network administration (ASIX) next year: two higher VET degrees in three years." },
         ],
       },
       {
