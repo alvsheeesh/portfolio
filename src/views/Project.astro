@@ -1,0 +1,60 @@
+---
+// Caso de estudio: problema → qué hice → resultado → enlaces.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Txt from "../components/Txt.astro";
+import { localize, pick, plain, useT } from "../i18n/ui.js";
+import { person } from "../data/profile.js";
+
+const { lang, project: p } = Astro.props;
+const t = useT(lang);
+const cs = p.caseStudy;
+const title = pick(p.title, lang, p.id);
+---
+
+<BaseLayout
+  lang={lang}
+  path={`/projects/${p.id}/`}
+  title={`${plain(title)} • ${person.name}`}
+  description={pick(p.summary, lang, p.id)}
+  image={p.image}
+>
+  <article class="max-w-3xl space-y-8">
+    <p><a class="text-sm underline hover:text-[color:var(--accent)]" href={localize("/projects/", lang)}>{t("projects.back")}</a></p>
+    <header class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight"><Txt lang={lang} text={title} /></h1>
+      <p class="text-sm text-[color:var(--muted)]">{t(`projects.context.${p.context}`)} · {t(`projects.status.${p.status}`)}</p>
+      <p class="text-lg text-[color:var(--muted)]"><Txt lang={lang} text={pick(p.summary, lang, p.id)} /></p>
+    </header>
+
+    {p.image && <img src={p.image} alt={plain(pick(p.imageAlt, lang, p.id))} class="w-full rounded-xl border border-[color:var(--border)]" />}
+
+    <section aria-labelledby="problem">
+      <h2 id="problem" class="text-xl font-semibold">{t("projects.problem")}</h2>
+      <p class="mt-2 text-[color:var(--muted)]"><Txt lang={lang} text={pick(cs.problem, lang, p.id)} /></p>
+    </section>
+
+    <section aria-labelledby="did">
+      <h2 id="did" class="text-xl font-semibold">{t("projects.did")}</h2>
+      <ul class="mt-2 list-disc pl-5 space-y-2 text-[color:var(--muted)]">
+        {cs.did.map((d, i) => <li><Txt lang={lang} text={pick(d, lang, `${p.id} did ${i}`)} /></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="result">
+      <h2 id="result" class="text-xl font-semibold">{t("projects.result")}</h2>
+      <p class="mt-2 text-[color:var(--muted)]"><Txt lang={lang} text={pick(cs.result, lang, p.id)} /></p>
+    </section>
+
+    <section aria-labelledby="stack">
+      <h2 id="stack" class="text-xl font-semibold">{t("projects.stack")}</h2>
+      <ul class="mt-2 flex flex-wrap gap-2">{p.tags.map((tag) => <li class="pill">{t(tag)}</li>)}</ul>
+    </section>
+
+    {p.links.length > 0 && (
+      <section aria-labelledby="links">
+        <h2 id="links" class="text-xl font-semibold">{t("projects.links")}</h2>
+        <ul class="mt-2 flex flex-wrap gap-2">{p.links.map((l) => <li><a class="btn" href={l.url} rel="noopener noreferrer">{pick(l.label, lang)}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

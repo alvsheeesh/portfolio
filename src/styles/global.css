@@ -1,17 +1,17 @@
+/* Base común de los tres conceptos: mismo aspecto que la web actual, con los arreglos de la Fase 1. */
 
-:root {
-    /* DARK default */
+/* Oscuro por defecto: <html class="dark"> sale así del servidor; theme.js lo cambia si se eligió claro. */
+html.dark {
     --bg: #0b1220;
     --surface: #0f1a2c;
     --text: #e6edf7;
     --muted: #9fb0c6;
-    --border: rgba(255,255,255,.10);
+    --border: rgba(255, 255, 255, .10);
     --accent: #22c55e;
     --card: var(--surface);
 }
 
 html:not(.dark) {
-    /* LIGHT (no blanco) */
     --bg: #e2e8f0;
     --surface: #f1f5f9;
     --text: #0f172a;
@@ -26,8 +26,28 @@ body {
     color: var(--text);
 }
 
+/* Saltar al contenido: visible solo al recibir el foco */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--accent);
+}
+.skip-link:focus { top: 1rem; }
 
-/* Bot�n base (contorno + hover highlight) */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Lo que solo funciona con JS no se enseña sin JS */
+html:not(.js) .js-only { display: none !important; }
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -41,124 +61,74 @@ body {
     color: var(--text);
     background: transparent;
     border: 1px solid var(--border);
-    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
-
-    .btn:hover {
-        border-color: var(--accent);
-        background: var(--surface);
-        color: var(--text);
-    }
-
-    .btn:active {
-        transform: translateY(1px);
-    }
-
-/* Variante principal (m�s marcada pero con el MISMO hover) */
+.btn:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+}
 .btn-primary {
     background: var(--surface);
     border-color: var(--accent);
-    color: var(--text);
 }
 
-    .btn-primary:hover {
-        border-color: var(--accent);
-        background: color-mix(in srgb, var(--surface) 70%, var(--accent) 10%);
-    }
-
-/* Quita el marcador por defecto del summary (Chrome/Safari) */
-summary::-webkit-details-marker {
-    display: none;
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1;
+    white-space: nowrap;
 }
 
-/* ============================================
-   Animations: entrance + reveal on scroll
-   ============================================ */
+summary::-webkit-details-marker { display: none; }
 
+/* Texto provisional: bien visible, para que no se publique sin revisar */
+html.dark { --prov: #eab308; }
+html:not(.dark) { --prov: #854d0e; }
+.prov {
+    text-decoration: underline dashed var(--prov);
+    text-underline-offset: 3px;
+}
+.prov-tag {
+    display: inline-block;
+    margin-right: .4em;
+    padding: .05em .35em;
+    border: 1px dashed var(--prov);
+    border-radius: .25rem;
+    color: var(--prov);
+    font-size: .65em;
+    font-weight: 700;
+    letter-spacing: .04em;
+    vertical-align: .15em;
+    text-decoration: none;
+}
+
+/* Animaciones de entrada. Sin JS (o con movimiento reducido) todo se ve desde el principio. */
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fadeIn {
     from { opacity: 0; }
-    to   { opacity: 1; }
+    to { opacity: 1; }
 }
+.fade-in-up { animation: fadeInUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-in { animation: fadeIn 600ms ease-out both; }
+.js .reveal { opacity: 0; }
+.js .reveal.is-visible { animation: fadeInUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Hero / above-the-fold: animate immediately on load */
-.fade-in-up {
-    animation: fadeInUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.fade-in {
-    animation: fadeIn 600ms ease-out both;
-}
-
-/* Reveal on scroll: hidden until JS adds .is-visible, then runs animation.
-   Using animation (not transition) so inline animation-delay doesn't bleed
-   into hover transitions on the same element. */
-.reveal {
-    opacity: 0;
-}
-
-.reveal.is-visible {
-    animation: fadeInUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Skill bar fill animation: animates --bar-fill width from 0 -> target */
-.skill-bar-fill {
-    width: 0;
-    transition: width 1000ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.skill-bar-fill.is-visible {
-    width: var(--target, 0%);
-}
-
-/* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .fade-in-up,
     .fade-in,
-    .reveal,
-    .skill-bar-fill {
+    .js .reveal {
         animation: none !important;
-        transition: none !important;
         opacity: 1 !important;
         transform: none !important;
-        width: var(--target, auto) !important;
     }
 }
 
-/* Header: subtle shadow once page is scrolled */
-header.is-scrolled {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-}
-
-/* Home quick-cards: subtle hover lift */
-.quick-card {
-    transition:
-        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 200ms ease,
-        box-shadow 200ms ease;
-}
-
-.quick-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-}
-
-/* FAQ details: subtle hover border */
-details.reveal {
-    transition: border-color 200ms ease;
-}
-
-details.reveal:hover {
-    border-color: var(--accent);
-}
+header.is-scrolled { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); }

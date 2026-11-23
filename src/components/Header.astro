@@ -1,78 +1,65 @@
 ﻿---
 import ThemeToggle from "./ThemeToggle.astro";
-import LangToggle from "./LangToggle.astro";
+import { LANGS, localize, useT } from "../i18n/ui.js";
 
-const pathname = Astro.url.pathname;
+const { lang, path } = Astro.props;
+const t = useT(lang);
+const other = LANGS.find((l) => l !== lang);
 
-// Normaliza "/" y elimina trailing slash
-const normalize = (p) => (p.endsWith("/") && p.length > 1 ? p.slice(0, -1) : p);
-const current = normalize(pathname);
-const isActive = (href) => normalize(href) === current;
-
-// Links con key i18n y texto base (SSR-friendly)
 const links = [
-  { href: "/", key: "nav.home", label: "Home" },
-  { href: "/about", key: "nav.about", label: "About" },
-  { href: "/projects", key: "nav.projects", label: "Projects" },
-  { href: "/contact", key: "nav.contact", label: "Contact" },
+  { path: "/", key: "nav.home" },
+  { path: "/about/", key: "nav.about" },
+  { path: "/projects/", key: "nav.projects" },
+  { path: "/contact/", key: "nav.contact" },
 ];
+const isActive = (p) => (p === "/" ? path === "/" : path.startsWith(p));
 ---
 
-<header class="sticky top-0 z-50 border-b border-[color:var(--border)] bg-[color:var(--bg)]/85 backdrop-blur">
+<header class="site-header sticky top-0 z-50 border-b border-[color:var(--border)] bg-[color:var(--bg)]/85 backdrop-blur">
   <div class="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
-    
-      <!-- Logo / Branding -->
-    <a href="/" class="flex items-center gap-2 font-semibold tracking-wide hover:text-[color:var(--accent)] transition">
-      <img
-        src="/logo-dark.svg"
-        width="28"
-        height="28"
-        alt="ASCH logo"
-        data-theme-logo
-      />
-      <span class="sr-only">ASCH</span>
-      <span class="hidden sm:inline">ASCH</span>
+    <a href={localize("/", lang)} class="flex items-center gap-2 font-semibold tracking-wide hover:text-[color:var(--accent)] transition">
+      <img src="/logo-dark.svg" width="28" height="28" alt="" data-theme-logo />
+      <span>ASCH</span>
     </a>
 
-
-    <!-- Desktop Nav -->
-    <nav class="hidden md:flex items-center gap-1">
+    <nav class="hidden md:flex items-center gap-1" aria-label={t("nav.primary")}>
       {links.map((l) => (
         <a
-          href={l.href}
-          class={`nav-link ${isActive(l.href) ? "nav-link--active" : ""}`}
-          aria-current={isActive(l.href) ? "page" : undefined}
-          data-i18n={l.key}
+          href={localize(l.path, lang)}
+          class={`nav-link ${isActive(l.path) ? "nav-link--active" : ""}`}
+          aria-current={isActive(l.path) ? "page" : undefined}
         >
-          {l.label}
+          {t(l.key)}
         </a>
       ))}
     </nav>
 
-    <!-- Right Controls: Language + Theme + Mobile Menu -->
     <div class="flex items-center gap-2">
-      <LangToggle />
-      <ThemeToggle />
+      <a
+        class="btn px-3 py-2"
+        href={localize(path, other)}
+        hreflang={other}
+        lang={other}
+        aria-label={t("lang.switch")}
+        title={t("lang.switch")}
+      >
+        {t("lang.switchShort")}
+      </a>
+      <ThemeToggle lang={lang} />
 
-      <!-- Mobile Menu -->
       <details class="md:hidden relative">
-        <summary
-          class="btn select-none list-none cursor-pointer px-3 py-2"
-          aria-label="Menu"
-        >
-          ≡
-        </summary>
-        <div class="absolute right-0 mt-2 w-44 rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] shadow-lg p-2">
+        <summary class="btn select-none list-none cursor-pointer px-3 py-2">{t("nav.menu")}</summary>
+        <nav class="absolute right-0 mt-2 w-44 rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] shadow-lg p-2" aria-label={t("nav.primary")}>
           {links.map((l) => (
             <a
-              href={l.href}
-              class={`block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--surface)] ${isActive(l.href) ? "text-[color:var(--accent)]" : "text-[color:var(--text)]"}`}
-              data-i18n={l.key}
+              href={localize(l.path, lang)}
+              class={`block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--surface)] ${isActive(l.path) ? "text-[color:var(--accent)]" : "text-[color:var(--text)]"}`}
+              aria-current={isActive(l.path) ? "page" : undefined}
             >
-              {l.label}
+              {t(l.key)}
             </a>
           ))}
-        </div>
+        </nav>
       </details>
     </div>
   </div>

@@ -1,75 +1,71 @@
 ﻿---
+// Plantilla común. El HTML sale entero en el idioma de la página: sin JS se lee todo.
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-
-// ✅ Importa el CSS desde src para que Astro lo bundlee correctamente en producción
 import "../styles/global.css";
+import { LANGS, DEFAULT_LANG, OG_LOCALE, localize, plain, useT } from "../i18n/ui.js";
 
 const {
-  title = "Portfolio",
-  description = "",
+  lang,
+  path, // ruta neutra: "/", "/about/", "/projects/cra-image-signing/"...
+  title,
+  description,
   image = "/projects/portfolio-cover.jpg",
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const imageURL = new URL(image, Astro.site);
+const t = useT(lang);
+const site = Astro.site;
+const canonical = new URL(localize(path, lang), site).href;
+const alternates = LANGS.map((l) => ({ lang: l, href: new URL(localize(path, l), site).href }));
+const xDefault = new URL(localize(path, DEFAULT_LANG), site).href;
+const desc = plain(description ?? t("site.description"));
+const fullTitle = plain(title);
+const imageURL = new URL(image, site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} class="dark">
   <head>
     <meta charset="utf-8" />
-
-    <!-- Theme before paint -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      const key = "theme";
-      let saved = null;
-      try { saved = localStorage.getItem(key); } catch {}
-      const theme = (saved === "light" || saved === "dark") ? saved : "dark";
-      document.documentElement.classList.toggle("dark", theme === "dark");
+      document.documentElement.classList.add("js");
+      try {
+        var s = localStorage.getItem("theme");
+        if (s === "light") document.documentElement.classList.remove("dark");
+      } catch (e) {}
     </script>
-
-    <!-- Theme handler (public/) -->
     <script src="/theme.js" defer></script>
-
     <script src="/animations.js" defer></script>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
 
-    <!-- Canonical / Open Graph / Twitter -->
-    <link rel="canonical" href={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta property="og:image" content={imageURL} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" data-favicon-light />
     <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg?v=2" data-favicon-dark />
-
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b1220" />
   </head>
 
   <body class="min-h-screen">
-
-      <script>
-      import { initI18n } from "../i18n/i18n.js";
-      initI18n();
-    </script>
-
-
-    <Header />
-
-    <main class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
+    <a class="skip-link" href="#main">{t("site.skip")}</a>
+    <Header lang={lang} path={path} />
+    <main id="main" class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
       <slot />
     </main>
-
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

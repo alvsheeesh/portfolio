@@ -1,0 +1,13 @@
+---
+// Pinta un texto. Si es [PROVISIONAL], lo marca a la vista para que no se publique sin revisar.
+import { isProvisional, plain, useT } from "../i18n/ui.js";
+
+const { text, lang } = Astro.props;
+const t = useT(lang);
+const prov = isProvisional(text);
+---
+{prov ? (
+  <span class="prov" title={t("prov.title")}><span class="prov-tag" aria-hidden="true">{t("prov.tag")}</span>{plain(text)}</span>
+) : (
+  text
+)}
