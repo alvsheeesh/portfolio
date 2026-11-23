@@ -3,6 +3,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "@fontsource-variable/recursive/mono.css";
+import fuenteLatin from "@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2?url";
 import "../styles/global.css";
 import { LANGS, DEFAULT_LANG, OG_LOCALE, localize, plain, useT } from "../i18n/ui.js";
 
@@ -38,6 +39,7 @@ const imageURL = new URL(image, site).href;
     </script>
     <script src="/theme.js" defer></script>
 
+    <link rel="preload" href={fuenteLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
