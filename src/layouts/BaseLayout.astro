@@ -2,6 +2,7 @@
 // Plantilla común. El HTML sale entero en el idioma de la página: sin JS se lee todo.
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import "@fontsource-variable/recursive/mono.css";
 import "../styles/global.css";
 import { LANGS, DEFAULT_LANG, OG_LOCALE, localize, plain, useT } from "../i18n/ui.js";
 
@@ -36,7 +37,6 @@ const imageURL = new URL(image, site).href;
       } catch (e) {}
     </script>
     <script src="/theme.js" defer></script>
-    <script src="/animations.js" defer></script>
 
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />

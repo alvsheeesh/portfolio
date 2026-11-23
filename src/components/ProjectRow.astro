@@ -1,0 +1,24 @@
+---
+// Una fila de proyecto. El título lleva view-transition-name para viajar hasta su página.
+import Txt from "./Txt.astro";
+import { localize, pick, useT } from "../i18n/ui.js";
+
+const { project: p, lang, heading = "h3", tags = false, vt = true } = Astro.props;
+const t = useT(lang);
+const H = heading;
+---
+<li class="row" data-context={p.context}>
+  <div>
+    <H class="row-title">
+      <a href={localize(`/projects/${p.id}/`, lang)} style={vt ? `view-transition-name: p-${p.id}` : undefined}>
+        <Txt lang={lang} text={pick(p.title, lang, p.id)} />
+      </a>
+    </H>
+    <p class="row-summary mt-1"><Txt lang={lang} text={pick(p.summary, lang, p.id)} /></p>
+    {tags && <ul class="tags mt-2">{p.tags.map((tag) => <li>{t(tag)}</li>)}</ul>}
+  </div>
+  <p class="row-meta">
+    <span class={`ctx-${p.context}`}>{t(`projects.context.${p.context}`)}</span>
+    <span>{t(`projects.status.${p.status}`)}</span>
+  </p>
+</li>

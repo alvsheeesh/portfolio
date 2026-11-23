@@ -7,58 +7,49 @@ const t = useT(lang);
 const other = LANGS.find((l) => l !== lang);
 
 const links = [
-  { path: "/", key: "nav.home" },
-  { path: "/about/", key: "nav.about" },
   { path: "/projects/", key: "nav.projects" },
+  { path: "/about/", key: "nav.about" },
   { path: "/contact/", key: "nav.contact" },
 ];
-const isActive = (p) => (p === "/" ? path === "/" : path.startsWith(p));
+const isActive = (p) => path.startsWith(p);
 ---
 
-<header class="site-header sticky top-0 z-50 border-b border-[color:var(--border)] bg-[color:var(--bg)]/85 backdrop-blur">
-  <div class="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
-    <a href={localize("/", lang)} class="flex items-center gap-2 font-semibold tracking-wide hover:text-[color:var(--accent)] transition">
+<header class="site-header border-b border-[color:var(--line)]">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4">
+    <a href={localize("/", lang)} class="flex items-center gap-2 font-semibold" aria-label={`ASCH — ${t("nav.home")}`}>
       <img src="/logo-dark.svg" width="28" height="28" alt="" data-theme-logo />
       <span>ASCH</span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-1" aria-label={t("nav.primary")}>
-      {links.map((l) => (
-        <a
-          href={localize(l.path, lang)}
-          class={`nav-link ${isActive(l.path) ? "nav-link--active" : ""}`}
-          aria-current={isActive(l.path) ? "page" : undefined}
-        >
-          {t(l.key)}
-        </a>
-      ))}
+    <nav class="hidden md:block" aria-label={t("nav.primary")}>
+      <ul class="flex items-center gap-6">
+        {links.map((l) => (
+          <li>
+            <a href={localize(l.path, lang)} class={`nav-link ${isActive(l.path) ? "is-active" : ""}`} aria-current={isActive(l.path) ? "page" : undefined}>
+              {t(l.key)}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
 
     <div class="flex items-center gap-2">
-      <a
-        class="btn px-3 py-2"
-        href={localize(path, other)}
-        hreflang={other}
-        lang={other}
-        aria-label={t("lang.switch")}
-        title={t("lang.switch")}
-      >
+      <a class="btn px-3 py-2" href={localize(path, other)} hreflang={other} lang={other} aria-label={t("lang.switch")} title={t("lang.switch")}>
         {t("lang.switchShort")}
       </a>
       <ThemeToggle lang={lang} />
-
       <details class="md:hidden relative">
         <summary class="btn select-none list-none cursor-pointer px-3 py-2">{t("nav.menu")}</summary>
-        <nav class="absolute right-0 mt-2 w-44 rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] shadow-lg p-2" aria-label={t("nav.primary")}>
-          {links.map((l) => (
-            <a
-              href={localize(l.path, lang)}
-              class={`block rounded-lg px-3 py-2 text-sm hover:bg-[color:var(--surface)] ${isActive(l.path) ? "text-[color:var(--accent)]" : "text-[color:var(--text)]"}`}
-              aria-current={isActive(l.path) ? "page" : undefined}
-            >
-              {t(l.key)}
-            </a>
-          ))}
+        <nav class="absolute right-0 mt-2 w-48 rounded-lg border border-[color:var(--line)] bg-[color:var(--surface)] p-2 shadow-lg z-50" aria-label={t("nav.primary")}>
+          <ul>
+            {links.map((l) => (
+              <li>
+                <a href={localize(l.path, lang)} class={`block rounded-md px-3 py-2 ${isActive(l.path) ? "text-[color:var(--accent)]" : ""}`} aria-current={isActive(l.path) ? "page" : undefined}>
+                  {t(l.key)}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </details>
     </div>
@@ -66,22 +57,12 @@ const isActive = (p) => (p === "/" ? path === "/" : path.startsWith(p));
 
   <style>
     .nav-link {
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.75rem;
-      font-size: 0.95rem;
       color: var(--muted);
-      border: 1px solid transparent;
-      transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+      text-decoration: none;
+      padding: .25rem 0;
+      border-bottom: 2px solid transparent;
     }
-    .nav-link:hover {
-      color: var(--text);
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-    .nav-link--active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--surface);
-    }
+    .nav-link:hover { color: var(--text); }
+    .nav-link.is-active { color: var(--text); border-bottom-color: var(--accent); }
   </style>
 </header>

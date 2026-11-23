@@ -1,8 +1,8 @@
 ---
 import View from "../../views/Project.astro";
-import { caseStudies } from "../../data/projects.js";
+import { projects } from "../../data/projects.js";
 export function getStaticPaths() {
-  return caseStudies.map((project) => ({ params: { id: project.id }, props: { project } }));
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 ---
 <View lang="es" project={Astro.props.project} />
