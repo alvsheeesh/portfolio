@@ -35,26 +35,26 @@ export const projects = [
     links: [],
     caseStudy: {
       problem: {
-        es: "[PROVISIONAL] El Cyber Resilience Act obliga a quien vende software en la UE a poder demostrar de dónde sale lo que entrega y a gestionar sus vulnerabilidades. Las imágenes Docker del producto se publicaban sin firma y sin un inventario de componentes.",
-        en: "[PROVISIONAL] The Cyber Resilience Act requires anyone selling software in the EU to prove where what they ship comes from and to manage its vulnerabilities. The product's Docker images were published unsigned and without a component inventory.",
+        es: "El Cyber Resilience Act obliga a quien vende software en la UE a poder demostrar de dónde sale lo que entrega y a gestionar sus vulnerabilidades. Las imágenes Docker del producto se publicaban sin firma y sin un inventario de componentes.",
+        en: "The Cyber Resilience Act requires anyone selling software in the EU to prove where what they ship comes from and to manage its vulnerabilities. The product's Docker images were published unsigned and without a component inventory.",
       },
       did: [
         {
-          es: "[PROVISIONAL] Firma de las imágenes Docker con cosign en CI, para x86 y ARM64, y verificación obligatoria en el instalador on-premise, con gestión y rotación de las claves públicas.",
-          en: "[PROVISIONAL] Signed the Docker images with cosign in CI, for x86 and ARM64, and made verification mandatory in the on-premise installer, with public key management and rotation.",
+          es: "Firma de las imágenes Docker con cosign en CI, para x86 y ARM64, y verificación obligatoria en el instalador on-premise, con gestión y rotación de las claves públicas.",
+          en: "Signed the Docker images with cosign in CI, for x86 and ARM64, and made verification mandatory in the on-premise installer, with public key management and rotation.",
         },
         {
-          es: "[PROVISIONAL] SBOM automatizado y escaneo diario de vulnerabilidades en los repositorios con GitHub Actions, con un informe central y alertas al equipo para los hallazgos críticos.",
-          en: "[PROVISIONAL] Automated SBOMs and daily vulnerability scans across the repositories with GitHub Actions, with a central report and team alerts for critical findings.",
+          es: "SBOM automatizado y escaneo diario de vulnerabilidades en los repositorios con GitHub Actions, con un informe central y alertas al equipo para los hallazgos críticos.",
+          en: "Automated SBOMs and daily vulnerability scans across the repositories with GitHub Actions, with a central report and team alerts for critical findings.",
         },
         {
-          es: "[PROVISIONAL] Controles antes del push y en CI: bloqueo de dependencias vulnerables con arreglo disponible y análisis estático con Semgrep, documentados para el equipo.",
-          en: "[PROVISIONAL] Pre-push and CI checks: blocking vulnerable dependencies that have a fix available, and static analysis with Semgrep, documented for the team.",
+          es: "Controles antes del push y en CI: bloqueo de dependencias vulnerables con arreglo disponible y análisis estático con Semgrep, documentados para el equipo.",
+          en: "Pre-push and CI checks: blocking vulnerable dependencies that have a fix available, and static analysis with Semgrep, documented for the team.",
         },
       ],
       result: {
-        es: "[PROVISIONAL] Cada imagen publicada se puede verificar antes de instalarla, y el equipo se entera de las vulnerabilidades críticas sin buscarlas a mano.",
-        en: "[PROVISIONAL] Every published image can be verified before it is installed, and the team hears about critical vulnerabilities without hunting for them.",
+        es: "Cada imagen publicada se puede verificar antes de instalarla, y el equipo se entera de las vulnerabilidades críticas sin buscarlas a mano.",
+        en: "Every published image can be verified before it is installed, and the team hears about critical vulnerabilities without hunting for them.",
       },
     },
   },
@@ -76,34 +76,34 @@ export const projects = [
     links: [],
     caseStudy: {
       problem: {
-        es: "[PROVISIONAL] Un NAS familiar que había crecido a base de parches: servicios caídos, un volumen perdido con fotos de la familia, el panel de administración publicado en internet y ninguna copia fuera del RAID.",
-        en: "[PROVISIONAL] A family NAS that had grown by patching: dead services, a lost volume holding family photos, the admin panel published to the internet and no backup outside the RAID.",
+        es: "Un NAS familiar que había crecido a base de parches: servicios caídos, un volumen dañado, el panel de administración publicado en internet y ninguna copia fuera del RAID.",
+        en: "A family NAS that had grown by patching: dead services, a damaged volume, the admin panel published to the internet and no backup outside the RAID.",
       },
       did: [
         {
-          es: "[PROVISIONAL] Auditoría completa y plan de acción. Rescaté las fotos del volumen perdido con PhotoRec, las deduplicué y las ordené por fecha.",
-          en: "[PROVISIONAL] A full audit and action plan. I recovered the photos from the lost volume with PhotoRec, deduplicated them and sorted them by date.",
+          es: "Auditoría completa y plan de acción, incluida la recuperación de datos de un volumen dañado con PhotoRec.",
+          en: "A full audit and action plan, including data recovery from a damaged volume with PhotoRec.",
         },
         {
-          es: "[PROVISIONAL] Copias diarias versionadas a un disco aparte, instantáneas con retención, pruebas SMART programadas y avisos al móvil.",
-          en: "[PROVISIONAL] Daily versioned backups to a separate disk, snapshots with retention, scheduled SMART tests and alerts to my phone.",
+          es: "Copias diarias versionadas a un disco aparte, instantáneas con retención, pruebas SMART programadas y avisos al móvil.",
+          en: "Daily versioned backups to a separate disk, snapshots with retention, scheduled SMART tests and alerts to my phone.",
         },
         {
-          es: "[PROVISIONAL] Servicios en Docker detrás de un proxy inverso con certificados automáticos; el panel del NAS dejó de estar publicado.",
-          en: "[PROVISIONAL] Docker services behind a reverse proxy with automatic certificates; the NAS admin panel is no longer published.",
+          es: "Servicios en Docker detrás de un proxy inverso con certificados automáticos; el panel del NAS dejó de estar publicado.",
+          en: "Docker services behind a reverse proxy with automatic certificates; the NAS admin panel is no longer published.",
         },
         {
-          es: "[PROVISIONAL] Una API para el iPhone con peticiones firmadas (HMAC), claves de lectura y de acción separadas, protección contra repeticiones y un único contenedor con acceso a Docker, sin red.",
-          en: "[PROVISIONAL] An iPhone API with signed requests (HMAC), separate read and action keys, replay protection and a single network-less container with Docker access.",
+          es: "Una API para el iPhone con peticiones firmadas (HMAC), claves de lectura y de acción separadas, protección contra repeticiones y un único contenedor con acceso a Docker, sin red.",
+          en: "An iPhone API with signed requests (HMAC), separate read and action keys, replay protection and a single network-less container with Docker access.",
         },
         {
-          es: "[PROVISIONAL] Toda la configuración en git, con un hook que detiene el commit si una línea parece un secreto.",
-          en: "[PROVISIONAL] All configuration in git, with a hook that stops the commit if a line looks like a secret.",
+          es: "Toda la configuración en git, con un hook que detiene el commit si una línea parece un secreto.",
+          en: "All configuration in git, with a hook that stops the commit if a line looks like a secret.",
         },
       ],
       result: {
-        es: "[PROVISIONAL] El NAS funciona 24 horas, se maneja desde el móvil sin abrir puertos de administración y cada cambio queda registrado.",
-        en: "[PROVISIONAL] The NAS runs around the clock, I manage it from my phone without opening admin ports, and every change is on record.",
+        es: "El NAS funciona 24 horas, se maneja desde el móvil sin abrir puertos de administración y cada cambio queda registrado.",
+        en: "The NAS runs around the clock, I manage it from my phone without opening admin ports, and every change is on record.",
       },
     },
   },
@@ -125,26 +125,26 @@ export const projects = [
     links: [],
     caseStudy: {
       problem: {
-        es: "[PROVISIONAL] Quería estar al día de los mercados y practicar inversión sin arriesgar dinero real, sin depender de apps de terceros con mis datos.",
-        en: "[PROVISIONAL] I wanted to keep up with the markets and practise investing without risking real money, and without third-party apps holding my data.",
+        es: "Quería estar al día de los mercados y practicar inversión sin arriesgar dinero real, sin depender de apps de terceros con mis datos.",
+        en: "I wanted to keep up with the markets and practise investing without risking real money, and without third-party apps holding my data.",
       },
       did: [
         {
-          es: "[PROVISIONAL] Un colector de cotizaciones y noticias, que es el único contenedor con salida a internet.",
-          en: "[PROVISIONAL] A quotes and news collector, the only container with internet access.",
+          es: "Un colector de cotizaciones y noticias, que es el único contenedor con salida a internet.",
+          en: "A quotes and news collector, the only container with internet access.",
         },
         {
-          es: "[PROVISIONAL] Un broker de práctica sin red, con su propio motor de órdenes.",
-          en: "[PROVISIONAL] A network-less practice broker with its own order engine.",
+          es: "Un broker de práctica sin red, con su propio motor de órdenes.",
+          en: "A network-less practice broker with its own order engine.",
         },
         {
-          es: "[PROVISIONAL] Una API en una red interna, publicada solo a través del proxy y con firma HMAC por dispositivo; widgets del iPhone como cliente.",
-          en: "[PROVISIONAL] An API on an internal network, published only through the proxy with per-device HMAC signatures; iPhone widgets as the client.",
+          es: "Una API en una red interna, publicada solo a través del proxy y con firma HMAC por dispositivo; widgets del iPhone como cliente.",
+          en: "An API on an internal network, published only through the proxy with per-device HMAC signatures; iPhone widgets as the client.",
         },
       ],
       result: {
-        es: "[PROVISIONAL] Cotizaciones y noticias filtradas en el móvil, y un sitio donde practicar estrategias sin dinero real.",
-        en: "[PROVISIONAL] Quotes and filtered news on my phone, and a place to practise strategies without real money.",
+        es: "Cotizaciones y noticias filtradas en el móvil, y un sitio donde practicar estrategias sin dinero real.",
+        en: "Quotes and filtered news on my phone, and a place to practise strategies without real money.",
       },
     },
   },
@@ -166,26 +166,26 @@ export const projects = [
     links: [],
     caseStudy: {
       problem: {
-        es: "[PROVISIONAL] La pantalla del coche solo enseñaba el título de la canción, iba lenta y venía con un Android antiguo disfrazado de uno nuevo, sin root.",
-        en: "[PROVISIONAL] The car's screen only showed the song title, ran slowly and shipped an old Android disguised as a newer one, with no root.",
+        es: "La pantalla del coche solo enseñaba el título de la canción, iba lenta y venía con un Android antiguo disfrazado de uno nuevo, sin root.",
+        en: "The car's screen only showed the song title, ran slowly and shipped an old Android disguised as a newer one, with no root.",
       },
       did: [
         {
-          es: "[PROVISIONAL] Una app en Kotlin que hace de pantalla de inicio, con portada, letra sincronizada y controles.",
-          en: "[PROVISIONAL] A Kotlin app that works as the home screen, with cover art, synced lyrics and controls.",
+          es: "Una app en Kotlin que hace de pantalla de inicio, con portada, letra sincronizada y controles.",
+          en: "A Kotlin app that works as the home screen, with cover art, synced lyrics and controls.",
         },
         {
-          es: "[PROVISIONAL] En el NAS, una tarea nocturna en Python prepara portadas y letras, y la app las descarga por HTTPS con clave.",
-          en: "[PROVISIONAL] On the NAS, a nightly Python job prepares covers and lyrics, and the app downloads them over HTTPS with a key.",
+          es: "En el NAS, una tarea nocturna en Python prepara portadas y letras, y la app las descarga por HTTPS con clave.",
+          en: "On the NAS, a nightly Python job prepares covers and lyrics, and the app downloads them over HTTPS with a key.",
         },
         {
-          es: "[PROVISIONAL] Compilación reproducible en contenedores y reglas estrictas: nada de flashear ni rootear, y desactivar antes que borrar.",
-          en: "[PROVISIONAL] Reproducible builds in containers and strict rules: no flashing or rooting, and disable rather than delete.",
+          es: "Compilación reproducible en contenedores y reglas estrictas: nada de flashear ni rootear, y desactivar antes que borrar.",
+          en: "Reproducible builds in containers and strict rules: no flashing or rooting, and disable rather than delete.",
         },
       ],
       result: {
-        es: "[PROVISIONAL] La app está en el coche desde noviembre de 2026 y se actualiza sola.",
-        en: "[PROVISIONAL] The app has been in the car since November 2026 and updates itself.",
+        es: "La app está en el coche desde noviembre de 2026 y se actualiza sola.",
+        en: "The app has been in the car since November 2026 and updates itself.",
       },
     },
   },
@@ -253,7 +253,7 @@ export const projects = [
       es: "Captura del servidor de Minecraft alojado en un NAS QNAP",
       en: "Screenshot of Minecraft server hosted on a QNAP NAS",
     },
-    links: [{ label: { es: "GitHub", en: "GitHub" }, url: "https://github.com/alvsheeesh/qnapmine" }],
+    links: [],
   },
   {
     id: "packet-tracer-network",
@@ -275,12 +275,7 @@ export const projects = [
       es: "Captura del diagrama de topología en Cisco Packet Tracer",
       en: "Topology diagram screenshot from Cisco Packet Tracer",
     },
-    links: [
-      {
-        label: { es: "Leer más", en: "Read more" },
-        url: "https://learningnetwork.cisco.com/s/article/el-software-de-simulacion-de-cisco-packet-tracer",
-      },
-    ],
+    links: [],
   },
   {
     id: "pc-consumer-behavior",

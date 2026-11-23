@@ -82,7 +82,7 @@ const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
     <p class="mt-5 text-xl font-semibold break-all"><a class="link" href={`mailto:${person.email}`}>{person.email}</a></p>
     <div class="mt-4 flex flex-wrap gap-2">
       <a class="btn btn-primary" href={`mailto:${person.email}`}>{t("contact.emailMe")}</a>
-      <button type="button" class="btn js-only" data-copy={person.email} data-copied={t("contact.copied")} data-failed={t("contact.copyFailed")}>{t("contact.copy")}</button>
+      <button type="button" class="btn js-only" data-copy={person.email} data-copied={t("contact.copied")} data-done={t("contact.done")} data-failed={t("contact.copyFailed")}>{t("contact.copy")}</button>
       <a class="btn" href={person.github} rel="noreferrer">GitHub</a>
       <a class="btn" href={person.linkedin} rel="noreferrer">LinkedIn</a>
     </div>
@@ -90,14 +90,39 @@ const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
   </section>
 
   <script>
+    // Copiar el correo. El portapapeles moderno solo existe en páginas seguras (HTTPS o localhost);
+    // si no está, se copia con una selección temporal (execCommand), que funciona también por HTTP.
+    async function copiar(texto: string) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        } catch {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, texto.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+      return ok;
+    }
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
       const status = document.querySelector("[data-copy-status]");
+      const original = btn.textContent;
+      let vuelta = 0;
       btn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-          if (status) status.textContent = btn.dataset.copied ?? "";
-        } catch {
-          if (status) status.textContent = btn.dataset.failed ?? "";
+        const ok = await copiar(btn.dataset.copy ?? "");
+        btn.focus();
+        if (status) status.textContent = ok ? (btn.dataset.copied ?? "") : (btn.dataset.failed ?? "");
+        if (ok) {
+          btn.textContent = btn.dataset.done ?? "";
+          clearTimeout(vuelta);
+          vuelta = window.setTimeout(() => (btn.textContent = original), 2000);
         }
       });
     });

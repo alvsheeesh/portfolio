@@ -68,7 +68,7 @@ export const tabs = [
         title: { es: "CFGM Sistemas Microinformáticos y Redes (SMR)", en: "Intermediate VET in Microcomputer Systems and Networks (SMR)" },
         org: "Salesianos Terrassa",
         start: "2023",
-        end: "[PROVISIONAL] 2025",
+        end: "2025",
         place: { es: "Terrassa", en: "Terrassa" },
         items: [
           { es: "[PROVISIONAL] Montaje y reparación de equipos, redes y sistemas operativos. Prácticas en Oikiacare.", en: "[PROVISIONAL] PC building and repair, networking and operating systems. Work placement at Oikiacare." },
