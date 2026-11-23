@@ -17,7 +17,7 @@ const items = bays.map((b, i) => {
     id: p.id,
     label: pick(b.label, lang),
     title: plain(pick(p.title, lang, p.id)),
-    line: plain(pick(p.summary, lang, p.id)).split(/(?<=[.:;])\s/)[0],
+    line: plain(pick(p.summary, lang, p.id)).split(/(?<=\.)\s/)[0],
     state: done ? "ok" : "busy",
     stateText: done ? t("nas.done") : t("nas.progress"),
     href: localize(`/projects/${p.id}/`, lang),
