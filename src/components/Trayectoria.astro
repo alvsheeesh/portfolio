@@ -6,7 +6,9 @@ import Txt from "./Txt.astro";
 import Icon from "./Icon.astro";
 import { pick, useT } from "../i18n/ui.js";
 import { monthShort } from "../i18n/dates.js";
-import { tabs } from "../data/trayectoria.js";
+import { tabs as todas } from "../data/trayectoria.js";
+
+const tabs = todas.filter((tab) => tab.entries.length > 0);
 
 const { lang } = Astro.props;
 const t = useT(lang);

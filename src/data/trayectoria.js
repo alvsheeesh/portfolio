@@ -9,43 +9,43 @@ export const tabs = [
     label: { es: "Experiencia", en: "Experience" },
     entries: [
       {
-        title: { es: "[PROVISIONAL] Prácticas en ciberseguridad y desarrollo", en: "[PROVISIONAL] Security and development intern" },
+        title: { es: "Prácticas en ciberseguridad y desarrollo", en: "Security and development intern" },
         org: "AmplifySoft",
         start: "2026-05",
         end: "2026-11",
         place: { es: "En remoto", en: "Remote" },
         items: [
           {
-            es: "[PROVISIONAL] Firmé las imágenes Docker del producto con cosign en CI (x86 y ARM64), y el instalador on-premise dejó de aceptar imágenes sin firma válida.",
-            en: "[PROVISIONAL] Signed the product's Docker images with cosign in CI (x86 and ARM64), and the on-premise installer stopped accepting images without a valid signature.",
+            es: "Firmé las imágenes Docker del producto con cosign en CI (x86 y ARM64), y el instalador on-premise dejó de aceptar imágenes sin firma válida.",
+            en: "Signed the product's Docker images with cosign in CI (x86 and ARM64), and the on-premise installer stopped accepting images without a valid signature.",
           },
           {
-            es: "[PROVISIONAL] Automaticé el SBOM y el escaneo diario de vulnerabilidades de los repositorios con GitHub Actions, con alertas al equipo para lo crítico.",
-            en: "[PROVISIONAL] Automated SBOMs and daily vulnerability scans across the repositories with GitHub Actions, alerting the team to critical findings.",
+            es: "Automaticé el SBOM y el escaneo diario de vulnerabilidades de los repositorios con GitHub Actions, con alertas al equipo para lo crítico.",
+            en: "Automated SBOMs and daily vulnerability scans across the repositories with GitHub Actions, alerting the team to critical findings.",
           },
           {
-            es: "[PROVISIONAL] Desarrollé funcionalidades de producto de extremo a extremo: un idioma nuevo, permisos por rol y webhooks con reintentos.",
-            en: "[PROVISIONAL] Built product features end to end: a new language, role-based permissions and webhooks with retries.",
+            es: "Desarrollé funcionalidades de producto de extremo a extremo: un idioma nuevo, permisos por rol y webhooks con reintentos.",
+            en: "Built product features end to end: a new language, role-based permissions and webhooks with retries.",
           },
         ],
       },
       {
-        title: { es: "[PROVISIONAL] Técnico informático en prácticas (FCT del grado medio)", en: "[PROVISIONAL] IT technician intern (VET work placement)" },
+        title: { es: "Técnico informático en prácticas (FCT del grado medio)", en: "IT technician intern (VET work placement)" },
         org: "Oikiacare",
         start: "2024-10",
         end: "2025-05",
         items: [
-          { es: "[PROVISIONAL] Reparé y monté ordenadores para el equipo de una empresa de gestión de segundas residencias.", en: "[PROVISIONAL] Repaired and built PCs for the team at a second-home management company." },
-          { es: "[PROVISIONAL] Llevé las redes sociales de la empresa (Instagram y Facebook).", en: "[PROVISIONAL] Ran the company's social media (Instagram and Facebook)." },
+          { es: "Reparé y monté ordenadores para el equipo de una empresa de gestión de segundas residencias.", en: "Repaired and built PCs for the team at a second-home management company." },
+          { es: "Llevé las redes sociales de la empresa (Instagram y Facebook).", en: "Ran the company's social media (Instagram and Facebook)." },
         ],
       },
       {
-        title: { es: "[PROVISIONAL] Ayudante de instalación de calderas", en: "[PROVISIONAL] Boiler installation assistant" },
+        title: { es: "Ayudante de instalación de calderas", en: "Boiler installation assistant" },
         org: { es: "Negocio familiar", en: "Family business" },
         when: { es: "Cuando hace falta, desde hace años", en: "Whenever needed, for years" },
         items: [
-          { es: "[PROVISIONAL] Más de 400 instalaciones con mi padre, en casa de los clientes.", en: "[PROVISIONAL] Over 400 installations alongside my father, in customers' homes." },
-          { es: "[PROVISIONAL] Trabajo con normas de seguridad estrictas, donde las cosas se hacen bien a la primera.", en: "[PROVISIONAL] Work under strict safety rules, where things have to be done right the first time." },
+          { es: "[PROVISIONAL] Más de 400 calderas instaladas en casa de los clientes.", en: "[PROVISIONAL] Over 400 boilers installed in customers' homes." },
+          { es: "[PROVISIONAL] Revisar cada instalación antes de darla por buena: en una caldera no existe el «ya lo arreglo luego».", en: "[PROVISIONAL] Checking every installation before signing it off: with a boiler there's no \"I'll fix it later\"." },
         ],
       },
     ],
@@ -61,7 +61,7 @@ export const tabs = [
         end: null,
         place: { es: "Terrassa", en: "Terrassa" },
         items: [
-          { es: "Ahora, DAM; el curso que viene, ASIX. Dos títulos en tres años.", en: "DAM now; ASIX next year. Two degrees in three years." },
+          { es: "[PROVISIONAL] Desarrollo de aplicaciones (DAM) este curso y administración de sistemas y redes (ASIX) el que viene: dos títulos superiores en tres años.", en: "[PROVISIONAL] Software development (DAM) this year and systems & network administration (ASIX) next year: two higher VET degrees in three years." },
         ],
       },
       {
@@ -71,7 +71,7 @@ export const tabs = [
         end: "2025",
         place: { es: "Terrassa", en: "Terrassa" },
         items: [
-          { es: "[PROVISIONAL] Montaje y reparación de equipos, redes y sistemas operativos. Prácticas en Oikiacare.", en: "[PROVISIONAL] PC building and repair, networking and operating systems. Work placement at Oikiacare." },
+          { es: "Montaje y reparación de equipos, redes y sistemas operativos. Prácticas en Oikiacare.", en: "PC building and repair, networking and operating systems. Work placement at Oikiacare." },
         ],
       },
       {
@@ -86,20 +86,6 @@ export const tabs = [
   {
     id: "extra",
     label: { es: "Extraescolar", en: "Extracurricular" },
-    entries: [
-      {
-        title: { es: "[PROVISIONAL] Servidores de Minecraft para mi grupo de amigos", en: "[PROVISIONAL] Minecraft servers for my group of friends" },
-        items: [
-          {
-            es: "[PROVISIONAL] Los monto y los archivo con una sola orden, siempre con copia antes de borrar nada.",
-            en: "[PROVISIONAL] I spin them up and archive them with a single command, always backing up before anything is deleted.",
-          },
-          {
-            es: "[PROVISIONAL] Mi propio modpack (NeoForge 1.21.1, empaquetado con packwiz): una isla por jugador y un viaje a la Luna.",
-            en: "[PROVISIONAL] My own modpack (NeoForge 1.21.1, packaged with packwiz): one island per player and a trip to the Moon.",
-          },
-        ],
-      },
-    ],
+    entries: [], // vacía: la pestaña no se enseña hasta que haya algo (CTF, voluntariado, hackatones...)
   },
 ];
