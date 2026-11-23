@@ -7,8 +7,6 @@ import { projects } from "../data/projects.js";
 
 const { lang } = Astro.props;
 const t = useT(lang);
-const contexts = ["professional", "personal", "academic"].filter((c) => projects.some((p) => p.context === c));
-const count = (c) => projects.filter((p) => p.context === c).length;
 ---
 
 <BaseLayout lang={lang} path="/projects/" title={`${t("projects.title")} • ${person.name}`} description={t("projects.metaDescription")}>
@@ -17,27 +15,9 @@ const count = (c) => projects.filter((p) => p.context === c).length;
     <p class="text-lg text-[color:var(--muted)]">{t("projects.intro")}</p>
   </header>
 
-  <div class="filters js-only pb-6" role="group" aria-label={t("projects.filter.label")}>
-    <button type="button" class="filter" aria-pressed="true" data-filter="all">{t("projects.filter.all")} ({projects.length})</button>
-    {contexts.map((c) => (
-      <button type="button" class="filter" aria-pressed="false" data-filter={c}>{t(`projects.context.${c}`)} ({count(c)})</button>
-    ))}
-  </div>
-
   {projects.length === 0 && <p class="text-[color:var(--muted)]">{t("projects.empty")}</p>}
   <ul class="rows pb-16" data-rows>
     {projects.map((p) => <ProjectRow project={p} lang={lang} heading="h2" tags />)}
   </ul>
 
-  <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
-    const rows = document.querySelectorAll<HTMLElement>("[data-rows] > [data-context]");
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => {
-        const f = b.dataset.filter;
-        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        rows.forEach((r) => (r.hidden = f !== "all" && r.dataset.context !== f));
-      }),
-    );
-  </script>
 </BaseLayout>

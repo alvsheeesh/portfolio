@@ -1,8 +1,8 @@
 ﻿---
-// Cabecera: el nombre lleva al inicio; el menú son las secciones de la home (una sola página, como rython.dev).
+// Cabecera: la casita lleva al inicio; el menú son las secciones de la home (una sola página, como rython.dev).
 import ThemeToggle from "./ThemeToggle.astro";
 import { LANGS, localize, useT } from "../i18n/ui.js";
-import { person } from "../data/profile.js";
+import Icon from "./Icon.astro";
 
 const { lang, path } = Astro.props;
 const t = useT(lang);
@@ -21,7 +21,7 @@ const href = (hash) => (onHome ? `#${hash}` : `${home}#${hash}`);
 
 <header class="site-header border-b border-[color:var(--line)]">
   <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4">
-    <a href={home} class="font-semibold text-lg" aria-current={onHome ? "page" : undefined}>{person.name}</a>
+    <a href={home} class="home-link" aria-label={t("nav.home")} title={t("nav.home")} aria-current={onHome ? "page" : undefined}><Icon name="home" size={22} /></a>
 
     <nav class="hidden md:block" aria-label={t("nav.primary")}>
       <ul class="flex items-center gap-6">

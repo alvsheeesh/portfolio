@@ -14,6 +14,7 @@
 export const projects = [
   {
     id: "cra-image-signing",
+    short: "CRA",
     context: "professional",
     status: "done",
     featured: true,
@@ -59,6 +60,7 @@ export const projects = [
   },
   {
     id: "homelab",
+    short: "Homelab",
     context: "personal",
     status: "inProgress",
     featured: true,
@@ -107,6 +109,7 @@ export const projects = [
   },
   {
     id: "fin",
+    short: "fin",
     context: "personal",
     status: "inProgress",
     featured: true,
@@ -147,12 +150,13 @@ export const projects = [
   },
   {
     id: "car-screen",
+    short: "Car screen",
     context: "personal",
     status: "done",
     featured: true,
     title: {
-      es: "La pantalla del coche",
-      en: "My car's screen",
+      es: "Car screen",
+      en: "Car screen",
     },
     summary: {
       es: "Una pantalla de inicio propia para la pantalla Android del coche: portada y letra sincronizada de lo que suena por Bluetooth. El NAS prepara cada noche portadas y letras, y la app se las baja sola.",
@@ -187,6 +191,7 @@ export const projects = [
   },
   {
     id: "metso-ai-agent",
+    short: "Metso",
     context: "personal",
     status: "inProgress",
     featured: false,
@@ -208,6 +213,7 @@ export const projects = [
   },
   {
     id: "adguard-tailscale-dns",
+    short: "AdGuard",
     context: "personal",
     status: "done",
     featured: false,
@@ -229,6 +235,7 @@ export const projects = [
   },
   {
     id: "qnap-minecraft",
+    short: "Minecraft",
     context: "personal",
     status: "done",
     featured: false,
@@ -250,6 +257,7 @@ export const projects = [
   },
   {
     id: "packet-tracer-network",
+    short: "Packet Tracer",
     context: "academic",
     status: "done",
     featured: false,
@@ -276,6 +284,7 @@ export const projects = [
   },
   {
     id: "pc-consumer-behavior",
+    short: { es: "Comportamiento del consumidor", en: "Consumer behaviour" },
     context: "academic",
     status: "done",
     featured: false,

@@ -25,12 +25,13 @@ const t = useT(lang);
       <ol class="timeline">
         {tab.entries.map((e) => (
           <li class="tl-entry">
-            <h4 class="tl-title"><Txt lang={lang} text={pick(e.title, lang)} />{e.org && <span class="tl-org"> · {e.org}</span>}</h4>
-            {(e.start || e.place) && (
+            <h4 class="tl-title"><Txt lang={lang} text={pick(e.title, lang)} />{e.org && <span class="tl-org"> · {pick(e.org, lang)}</span>}</h4>
+            {(e.start || e.when || e.place) && (
               <p class="tl-meta">
                 {e.start && (
-                  <span><Icon name="calendar" size={15} /> {monthShort(e.start, lang)} – {e.end ? monthShort(e.end, lang) : t("path.present")}</span>
+                  <span><Icon name="calendar" size={15} /> <Txt lang={lang} text={monthShort(e.start, lang)} /> – <Txt lang={lang} text={e.end ? monthShort(e.end, lang) : t("path.present")} /></span>
                 )}
+                {e.when && <span><Icon name="calendar" size={15} /> {pick(e.when, lang)}</span>}
                 {e.place && <span><Icon name="pin" size={15} /> {pick(e.place, lang)}</span>}
               </p>
             )}

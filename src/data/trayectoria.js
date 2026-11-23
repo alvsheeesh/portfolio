@@ -13,6 +13,7 @@ export const tabs = [
         org: "AmplifySoft",
         start: "2026-05",
         end: "2026-11",
+        place: { es: "En remoto", en: "Remote" },
         items: [
           {
             es: "[PROVISIONAL] Firmé las imágenes Docker del producto con cosign en CI (x86 y ARM64), y el instalador on-premise dejó de aceptar imágenes sin firma válida.",
@@ -26,6 +27,25 @@ export const tabs = [
             es: "[PROVISIONAL] Desarrollé funcionalidades de producto de extremo a extremo: un idioma nuevo, permisos por rol y webhooks con reintentos.",
             en: "[PROVISIONAL] Built product features end to end: a new language, role-based permissions and webhooks with retries.",
           },
+        ],
+      },
+      {
+        title: { es: "[PROVISIONAL] Técnico informático en prácticas (FCT del grado medio)", en: "[PROVISIONAL] IT technician intern (VET work placement)" },
+        org: "Oikiacare",
+        start: "2024-10",
+        end: "2025-05",
+        items: [
+          { es: "[PROVISIONAL] Reparé y monté ordenadores para el equipo de una empresa de gestión de segundas residencias.", en: "[PROVISIONAL] Repaired and built PCs for the team at a second-home management company." },
+          { es: "[PROVISIONAL] Llevé las redes sociales de la empresa (Instagram y Facebook).", en: "[PROVISIONAL] Ran the company's social media (Instagram and Facebook)." },
+        ],
+      },
+      {
+        title: { es: "[PROVISIONAL] Ayudante de instalación de calderas", en: "[PROVISIONAL] Boiler installation assistant" },
+        org: { es: "Negocio familiar", en: "Family business" },
+        when: { es: "Cuando hace falta, desde hace años", en: "Whenever needed, for years" },
+        items: [
+          { es: "[PROVISIONAL] Más de 400 instalaciones con mi padre, en casa de los clientes.", en: "[PROVISIONAL] Over 400 installations alongside my father, in customers' homes." },
+          { es: "[PROVISIONAL] Trabajo con normas de seguridad estrictas, donde las cosas se hacen bien a la primera.", en: "[PROVISIONAL] Work under strict safety rules, where things have to be done right the first time." },
         ],
       },
     ],
@@ -42,6 +62,16 @@ export const tabs = [
         place: { es: "Terrassa", en: "Terrassa" },
         items: [
           { es: "Ahora, DAM; el curso que viene, ASIX. Dos títulos en tres años.", en: "DAM now; ASIX next year. Two degrees in three years." },
+        ],
+      },
+      {
+        title: { es: "CFGM Sistemas Microinformáticos y Redes (SMR)", en: "Intermediate VET in Microcomputer Systems and Networks (SMR)" },
+        org: "Salesianos Terrassa",
+        start: "2023",
+        end: "[PROVISIONAL] 2025",
+        place: { es: "Terrassa", en: "Terrassa" },
+        items: [
+          { es: "[PROVISIONAL] Montaje y reparación de equipos, redes y sistemas operativos. Prácticas en Oikiacare.", en: "[PROVISIONAL] PC building and repair, networking and operating systems. Work placement at Oikiacare." },
         ],
       },
       {

@@ -6,7 +6,7 @@ export const bays = [
   { project: "cra-image-signing", label: { es: "CRA", en: "CRA" } },
   { project: "homelab", label: { es: "HOMELAB", en: "HOMELAB" } },
   { project: "fin", label: { es: "FIN", en: "FIN" } },
-  { project: "car-screen", label: { es: "PANTALLA", en: "CAR SCREEN" } },
+  { project: "car-screen", label: { es: "CAR SCREEN", en: "CAR SCREEN" } },
   { project: "metso-ai-agent", label: { es: "METSO", en: "METSO" } },
   { project: "adguard-tailscale-dns", label: { es: "ADGUARD", en: "ADGUARD" } },
   { project: "qnap-minecraft", label: { es: "MINECRAFT", en: "MINECRAFT" } },
