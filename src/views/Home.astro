@@ -31,7 +31,7 @@ const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
       <p class="mt-3 text-lg font-semibold"><Txt lang={lang} text={t("home.looking")} /></p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a href="#projects" class="btn btn-primary">{t("home.cta.projects")}</a>
-        <a href={person.cv} class="btn" download>{t("home.cv")}</a>
+        <a href={localize("/cv/", lang)} class="btn">{t("home.cv")}</a>
         <ul class="socials flex items-center gap-1 ml-1" aria-label={t("home.socials")}>
           <li><a class="social" href={person.github} rel="noreferrer" aria-label="GitHub" title="GitHub"><Icon name="github" /></a></li>
           <li><a class="social" href={person.linkedin} rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a></li>
