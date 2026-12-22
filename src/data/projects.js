@@ -35,8 +35,8 @@ export const projects = [
     links: [],
     caseStudy: {
       problem: {
-        es: "El Cyber Resilience Act obliga a quien vende software en la UE a poder demostrar de dónde sale lo que entrega y a gestionar sus vulnerabilidades. Las imágenes Docker del producto se publicaban sin firma y sin un inventario de componentes.",
-        en: "The Cyber Resilience Act requires anyone selling software in the EU to prove where what they ship comes from and to manage its vulnerabilities. The product's Docker images were published unsigned and without a component inventory.",
+        es: "El Cyber Resilience Act obliga a quien vende software en la UE a poder demostrar de dónde sale lo que entrega y a gestionar sus vulnerabilidades. Para las imágenes Docker del producto, eso significa firmarlas y llevar un inventario de sus componentes.",
+        en: "The Cyber Resilience Act requires anyone selling software in the EU to prove where what they ship comes from and to manage its vulnerabilities. For the product's Docker images, that means signing them and keeping an inventory of their components.",
       },
       did: [
         {
@@ -186,6 +186,43 @@ export const projects = [
       result: {
         es: "La app está en el coche desde noviembre de 2026 y se actualiza sola.",
         en: "The app has been in the car since November 2026 and updates itself.",
+      },
+    },
+  },
+  {
+    id: "takt",
+    short: "TAKT",
+    context: "academic",
+    status: "inProgress",
+    featured: false,
+    title: {
+      es: "TAKT — Videojuego VR para Meta Quest 2",
+      en: "TAKT — VR Game for Meta Quest 2",
+    },
+    summary: {
+      es: "Mi proyecto individual de 2.º de DAM: un juego de realidad virtual en el que mantienes en marcha una línea de manipulados y reparas las averías con las manos. Hecho en Unreal Engine con C++ y Blueprints.",
+      en: "My individual second-year DAM project: a virtual reality game where you keep a packing line running and repair breakdowns with your own hands. Built in Unreal Engine with C++ and Blueprints.",
+    },
+    tags: ["tag.vr", "tag.unreal", "tag.cpp", "tag.git"],
+    links: [{ label: { es: "Ver el código en GitHub", en: "See the code on GitHub" }, url: "https://github.com/alvsheeesh/PROJ" }],
+    caseStudy: {
+      problem: {
+        es: "Quería un proyecto de un año que me obligara a aprender una tecnología desde cero y a organizarme solo. La idea del juego: la tranquilidad después de la tormenta, cuando la línea se atasca y consigues que todo vuelva a ir fino.",
+        en: "I wanted a year-long project that would make me learn a technology from scratch and organise my own work. The idea of the game: the calm after the storm, when the line jams and you get everything running smoothly again.",
+      },
+      did: [
+        {
+          es: "Un prototipo jugable con las gafas conectadas al PC: coger productos y dejarlos en la cinta, marcador de puntos y averías al azar que se reparan con una palanca.",
+          en: "A playable prototype with the headset connected to a PC: picking up products and placing them on the belt, a scoreboard and random breakdowns you fix with a lever.",
+        },
+        {
+          es: "Una rama y un pull request por cada tarea de Jira, y las decisiones técnicas documentadas en el repositorio.",
+          en: "One branch and one pull request per Jira task, with technical decisions documented in the repository.",
+        },
+      ],
+      result: {
+        es: "Prototipo entregado en noviembre de 2026. Lo siguiente es la versión alfa, que tiene que funcionar en las gafas sin cable.",
+        en: "Prototype delivered in November 2026. Next is the alpha, which has to run on the headset without a cable.",
       },
     },
   },

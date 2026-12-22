@@ -10,5 +10,6 @@ export const bays = [
   { project: "metso-ai-agent", label: { es: "METSO", en: "METSO" } },
   { project: "adguard-tailscale-dns", label: { es: "ADGUARD", en: "ADGUARD" } },
   { project: "qnap-minecraft", label: { es: "MINECRAFT", en: "MINECRAFT" } },
-  { empty: true }, // bahía libre: sitio para el próximo proyecto
+  { project: "takt", label: { es: "TAKT", en: "TAKT" } },
+  // { empty: true } = bahía libre: sitio para el próximo proyecto
 ];

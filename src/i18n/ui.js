@@ -79,6 +79,7 @@ export const dict = {
     "home.role": "Estudiante DAM · Futuro especialista en Ciberseguridad",
     "home.lead":
       "Estudio DAM en Vedruna Vall Terrassa y acabo de terminar mis prácticas en AmplifySoft. Construyo cosas, las rompo a propósito y lo documento todo.",
+    "home.looking": "Busco un trabajo de soporte o sistemas en el que pueda ser útil y seguir creciendo.",
     "home.cta.projects": "Ver proyectos",
     "home.cta.about": "Sobre mí",
     "home.photoAlt": "Foto de Álvaro Silva",
@@ -155,7 +156,7 @@ export const dict = {
       "Trayectoria, skills, intereses y objetivos como estudiante de DAM con foco en ciberseguridad, desarrollo seguro y documentación clara.",
     "cv.download": "Descargar CV (PDF)",
     "cv.openNew": "Abrir en una pestaña nueva",
-    "cv.note": "El PDF es la fuente canónica y se actualizará conforme complete nuevos labs y proyectos.",
+    "cv.note": "El PDF es la fuente canónica y se actualizará conforme complete nuevos proyectos.",
     "cv.fallback": "Si el PDF no se carga, descárgalo con el botón de arriba o ábrelo en una pestaña nueva.",
     "cv.frameTitle": "CV en PDF",
 
@@ -196,6 +197,10 @@ export const dict = {
     "tag.api": "API",
     "tag.finance": "Finanzas",
     "tag.linux": "Linux",
+    "tag.vr": "Realidad virtual",
+    "tag.unreal": "Unreal Engine",
+    "tag.cpp": "C++",
+    "tag.git": "Git",
   },
 
   en: {
@@ -236,6 +241,7 @@ export const dict = {
     "home.role": "DAM Student · Future Cybersecurity Specialist",
     "home.lead":
       "I study software development (DAM) at Vedruna Vall Terrassa and just finished my internship at AmplifySoft. I build things, break them on purpose, and document everything along the way.",
+    "home.looking": "I'm looking for an IT support or systems job where I can be useful and keep growing.",
     "home.cta.projects": "View projects",
     "home.cta.about": "About me",
     "home.photoAlt": "Photo of Álvaro Silva",
@@ -312,7 +318,7 @@ export const dict = {
       "Background, skills, interests and goals as a DAM student with a focus on cybersecurity, secure development and clear documentation.",
     "cv.download": "Download CV (PDF)",
     "cv.openNew": "Open in a new tab",
-    "cv.note": "The PDF is the canonical source and will be updated as new labs and projects are completed.",
+    "cv.note": "The PDF is the canonical source and will be updated as new projects are completed.",
     "cv.fallback": "If the PDF does not load, download it using the button above or open it in a new tab.",
     "cv.frameTitle": "CV as a PDF",
 
@@ -353,6 +359,10 @@ export const dict = {
     "tag.api": "API",
     "tag.finance": "Finance",
     "tag.linux": "Linux",
+    "tag.vr": "Virtual reality",
+    "tag.unreal": "Unreal Engine",
+    "tag.cpp": "C++",
+    "tag.git": "Git",
   },
 };
 

@@ -83,13 +83,8 @@ export const experience = [
   },
 ];
 
-export const certifications = [
-  {
-    es: "Laboratorios introductorios y fundamentos de seguridad (autoformación)",
-    en: "Introductory security labs and foundations (self-study)",
-  },
-  { es: "Laboratorios prácticos de Linux y redes (en progreso)", en: "Practical Linux & networking labs (ongoing)" },
-];
+// Vacía hasta que haya certificaciones o laboratorios terminados que enseñar.
+export const certifications = [];
 
 export const interests = [
   { es: "Código seguro, hardening y despliegues reproducibles", en: "Secure coding, hardening and reproducible deployments" },
@@ -111,9 +106,10 @@ export const skills = [
   { name: "Python", where: ["homelab", "fin", "car-screen", "metso-ai-agent"] },
   { name: "Kotlin (Android)", where: ["car-screen"] },
   { name: "JavaScript", where: ["homelab"] },
-  { name: "Git", where: ["homelab", "fin", "car-screen"] },
+  { name: "Git", where: ["homelab", "fin", "car-screen", "takt"] },
   { name: "DNS / Networking", where: ["adguard-tailscale-dns", "packet-tracer-network"] },
+  { name: "Unreal Engine (Blueprints)", where: ["takt"] },
   { name: "Java", where: ["coursework"] },
   { name: "SQL", where: ["coursework"] },
-  { name: "C++", where: ["coursework"] },
+  { name: "C++", where: ["takt", "coursework"] },
 ];

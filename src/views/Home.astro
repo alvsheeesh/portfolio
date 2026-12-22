@@ -28,6 +28,7 @@ const inBays = bays.filter((b) => !b.empty).map((b) => projectById(b.project));
       <p class="mt-3 text-xl text-[color:var(--muted)]">{t("home.role")}</p>
       <p class="mt-1 text-[color:var(--muted)]">{pick(person.location, lang)}</p>
       <p class="mt-6 text-lg"><Txt lang={lang} text={t("home.lead")} /></p>
+      <p class="mt-3 text-lg font-semibold"><Txt lang={lang} text={t("home.looking")} /></p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a href="#projects" class="btn btn-primary">{t("home.cta.projects")}</a>
         <a href={person.cv} class="btn" download>{t("home.cv")}</a>

@@ -36,12 +36,11 @@ export const tabs = [
         end: "2025-05",
         items: [
           { es: "Reparé y monté ordenadores para el equipo de una empresa de gestión de segundas residencias.", en: "Repaired and built PCs for the team at a second-home management company." },
-          { es: "Llevé las redes sociales de la empresa (Instagram y Facebook).", en: "Ran the company's social media (Instagram and Facebook)." },
         ],
       },
       {
         title: { es: "Ayudante de instalación de calderas", en: "Boiler installation assistant" },
-        when: { es: "Cuando hace falta, desde hace años", en: "Whenever needed, for years" },
+        when: { es: "Cuando hace falta, desde 2022", en: "Whenever needed, since 2022" },
         items: [
           { es: "Más de 400 calderas instaladas en casa de los clientes.", en: "Over 400 boilers installed in customers' homes." },
           { es: "Revisar cada instalación antes de darla por buena.", en: "Checking every installation before signing it off." },
@@ -71,13 +70,6 @@ export const tabs = [
         place: { es: "Terrassa", en: "Terrassa" },
         items: [
           { es: "Montaje y reparación de equipos, redes y sistemas operativos. Prácticas en Oikiacare.", en: "PC building and repair, networking and operating systems. Work placement at Oikiacare." },
-        ],
-      },
-      {
-        title: { es: "Autoformación", en: "Self-study" },
-        items: [
-          { es: "Laboratorios introductorios y fundamentos de seguridad", en: "Introductory security labs and foundations" },
-          { es: "Laboratorios prácticos de Linux y redes (en progreso)", en: "Practical Linux & networking labs (ongoing)" },
         ],
       },
     ],
